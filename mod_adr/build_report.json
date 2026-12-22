@@ -1,0 +1,272 @@
+{
+ "zip": "/storage/emulated/0/Download/Zalo/DinhVi7Mau_FFVN_ADR_1.135.1.zip",
+ "zip_size": 572773,
+ "zip_sha256": "8cef43c95f11164df42af9fa0f396922bf0195bbb9a95fcddd13833e8ccc0c2e",
+ "bundle_sha256": "772e4016cd478b87407841ef30a04de51af088815ec5d90f2c0403df913cb3a6",
+ "fileinfo_sha256": "99aedb74eecfbff248cbef761a32c9597a572610f3293d7982518c5775665414",
+ "bundle_size": 1036784,
+ "ser_size": 2099472,
+ "logical_size": 598523,
+ "patched_shaders": 47,
+ "patched_bodies": 188,
+ "materials": [
+  {
+   "mat_idx": 17,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEFRESNEL&USEMATCAP",
+   "body_color": "Đỏ",
+   "body_rgb": [
+    1.0,
+    0.12,
+    0.12
+   ],
+   "outline_color": "Lục",
+   "outline_rgb": [
+    0.12,
+    1.0,
+    0.28
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 43,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon_3P-",
+   "body_color": "Cam",
+   "body_rgb": [
+    1.0,
+    0.48,
+    0.04
+   ],
+   "outline_color": "Lam",
+   "outline_rgb": [
+    0.1,
+    0.72,
+    1.0
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 44,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon_3P-USEDETAIL&USEMATCAP",
+   "body_color": "Vàng",
+   "body_rgb": [
+    1.0,
+    0.9,
+    0.1
+   ],
+   "outline_color": "Chàm",
+   "outline_rgb": [
+    0.38,
+    0.42,
+    1.0
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 52,
+   "name": "BRMobile_Avatar_ClothSpecial-_CLIP_ENABLE_ON",
+   "body_color": "Lục",
+   "body_rgb": [
+    0.12,
+    1.0,
+    0.28
+   ],
+   "outline_color": "Tím",
+   "outline_rgb": [
+    0.76,
+    0.28,
+    1.0
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 53,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEMATCAP",
+   "body_color": "Lam",
+   "body_rgb": [
+    0.1,
+    0.72,
+    1.0
+   ],
+   "outline_color": "Đỏ",
+   "outline_rgb": [
+    1.0,
+    0.12,
+    0.12
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 78,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL",
+   "body_color": "Chàm",
+   "body_rgb": [
+    0.38,
+    0.42,
+    1.0
+   ],
+   "outline_color": "Cam",
+   "outline_rgb": [
+    1.0,
+    0.48,
+    0.04
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 104,
+   "name": "BRMobile_Avatar_ClothScreenSpace3P-_TRUEMATCAP_ON",
+   "body_color": "Tím",
+   "body_rgb": [
+    0.76,
+    0.28,
+    1.0
+   ],
+   "outline_color": "Vàng",
+   "outline_rgb": [
+    1.0,
+    0.9,
+    0.1
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 105,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon_3P-USEDETAIL",
+   "body_color": "Đỏ",
+   "body_rgb": [
+    1.0,
+    0.12,
+    0.12
+   ],
+   "outline_color": "Lục",
+   "outline_rgb": [
+    0.12,
+    1.0,
+    0.28
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 138,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEFRESNEL",
+   "body_color": "Cam",
+   "body_rgb": [
+    1.0,
+    0.48,
+    0.04
+   ],
+   "outline_color": "Lam",
+   "outline_rgb": [
+    0.1,
+    0.72,
+    1.0
+   ],
+   "outline_width": 2.5
+  },
+  {
+   "mat_idx": 157,
+   "name": "BRMobile_Avatar_Cloth_VFXCommon-USEFRESNEL",
+   "body_color": "Vàng",
+   "body_rgb": [
+    1.0,
+    0.9,
+    0.1
+   ],
+   "outline_color": "Chàm",
+   "outline_rgb": [
+    0.38,
+    0.42,
+    1.0
+   ],
+   "outline_width": 2.5
+  }
+ ],
+ "blocks": [
+  [
+   131072,
+   34013,
+   2
+  ],
+  [
+   131072,
+   50613,
+   2
+  ],
+  [
+   131072,
+   65634,
+   2
+  ],
+  [
+   131072,
+   29109,
+   2
+  ],
+  [
+   131072,
+   53372,
+   2
+  ],
+  [
+   131072,
+   32316,
+   2
+  ],
+  [
+   131072,
+   22146,
+   2
+  ],
+  [
+   131072,
+   27907,
+   2
+  ],
+  [
+   131072,
+   31785,
+   2
+  ],
+  [
+   131072,
+   22527,
+   2
+  ],
+  [
+   131072,
+   43274,
+   2
+  ],
+  [
+   131072,
+   47200,
+   2
+  ],
+  [
+   131072,
+   30404,
+   2
+  ],
+  [
+   131072,
+   28215,
+   2
+  ],
+  [
+   131072,
+   34877,
+   2
+  ],
+  [
+   131072,
+   42763,
+   2
+  ],
+  [
+   2320,
+   2048,
+   2
+  ]
+ ],
+ "elapsed": 1.78
+}

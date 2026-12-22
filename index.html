@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FFVN Shader Maker — Free Fire VN 1.135.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở danh sách shader">☰</button>
+  <button class="brand" id="brandHome" title="Về trang chủ" aria-label="Về trang chủ">
+    <span class="brand-mark">SF</span>
+    <span class="brand-text">
+      <strong>FFVN Shader Maker</strong>
+      <span id="brandSub">Free Fire VN 1.135.1 · OB56</span>
+    </span>
+  </button>
+  <div class="top-actions">
+    <span class="pill pill-live" id="dataPill">144 shader</span>
+    <button class="btn btn-ghost" id="randomBtn" title="Mở shader ngẫu nhiên (phím R)" aria-label="Shader ngẫu nhiên">🎲</button>
+    <button class="btn btn-ghost" id="helpBtn" title="Hướng dẫn &amp; phím tắt (?)">Hướng dẫn</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-tabs" role="tablist">
+      <button class="side-tab active" data-src="shaders" role="tab">Shader <b id="cntShaders">144</b></button>
+      <button class="side-tab" data-src="materials" role="tab" title="Material mẫu trích từ bundle">Material <b id="cntMaterials">21</b></button>
+      <button class="side-tab" data-src="overview" role="tab" title="Tổng quan, yêu thích, gần đây">Tổng quan</button>
+    </div>
+    <div class="side-pane" id="paneShaders">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Tìm shader… (vd: Hair, Dissolve, Cloth)" autocomplete="off" spellcheck="false">
+        <button class="clear-btn" id="clearSearch" aria-label="Xoá tìm kiếm" hidden>✕</button>
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="shader-list" id="shaderList"></div>
+    </div>
+    <div class="side-pane" id="paneMaterials" hidden>
+      <p class="side-note">21 material mẫu trích từ bundle avatar/pet. Bấm để mở shader và áp các giá trị đã lưu.</p>
+      <div class="shader-list" id="materialList"></div>
+    </div>
+    <div class="side-pane" id="paneOverview" hidden>
+      <p class="side-note">Bảng tổng hợp toàn bộ dữ liệu. Yêu thích &amp; lịch sử xem được lưu ngay trong trình duyệt của bạn.</p>
+      <div class="ov-nav">
+        <button class="ov-link" data-ov="shaders"><span>📋</span> Bảng shader <b id="ovLinkShaders">144</b></button>
+        <button class="ov-link" data-ov="materials"><span>🧪</span> Material mẫu <b id="ovLinkMats">21</b></button>
+        <button class="ov-link" data-ov="keywords"><span>🏷️</span> Chỉ mục keyword <b id="ovLinkKw">0</b></button>
+        <button class="ov-link" data-ov="props"><span>🧩</span> Chỉ mục property <b id="ovLinkProps">0</b></button>
+      </div>
+      <div class="shader-list ov-side-lists">
+        <div class="list-head">Yêu thích <i></i><span id="ovFavCount">0</span></div>
+        <div id="sideFavList"></div>
+        <div class="list-head">Đã xem gần đây <i></i></div>
+        <div id="sideRecentList"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <section class="welcome" id="welcome">
+      <div class="welcome-hero">
+        <div class="hero-badge">Dữ liệu thật từ bundle game</div>
+        <h1>Khám phá &amp; <span>tạo</span> shader nhân vật FFVN</h1>
+        <p>Bộ dữ liệu <b>144 shader</b> (132 có GLSL đã biên dịch), <b>21 material mẫu</b> và toàn bộ Properties / Pass / Keyword được trích từ 3 bundle <code>gameassetbundles</code> của Free Fire VN 1.135.1 (OB56).</p>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="pickFirst">Chọn shader đầu tiên →</button>
+          <button class="btn" id="pickOverview">📊 Xem tổng quan dữ liệu</button>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="f-ico">🎛️</div>
+          <h3>Tạo &amp; xem trước</h3>
+          <p>Chỉnh Properties thật (Range, Color + gõ hex, Float…), chọn màu bất kỳ, phông nền, texture thủ tục/ảnh tự tải, dáng <b>nhân vật + súng</b> / cầu / trụ / vòng, bật <b>Cầu vồng 7 màu</b> giống bản mod dvi, toàn màn hình và chụp ảnh PNG. Mô phỏng WebGL/Canvas 2D: cartoon, rim, specular, cutout, dissolve, hologram, matcap…</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-ico">🧩</div>
+          <h3>Cấu trúc &amp; Keyword</h3>
+          <p>Xem SubShader, Pass, render state (Cull / ZTest / ZWrite / Offset / Blend), danh sách Keyword, biến thể đã biên dịch; bật/tắt keyword và ghi đè render state trước khi xuất.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-ico">📜</div>
+          <h3>Đọc GLSL gốc</h3>
+          <p>Duyệt GLSL <code>vp</code>/<code>fp</code> đã dịch ngược (hlslcc) theo từng nhóm Keyword, tô màu cú pháp, bật/tắt xuống dòng, copy, tải từng biến thể hoặc tải tất cả.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-ico">📦</div>
+          <h3>Xuất file</h3>
+          <p>Tải template <code>ShaderLab .shader</code>, <code>material.json</code>, <code>material.txt</code> kiểu FFVN, <code>báo cáo .md</code>, hoặc copy JSON. Kèm nút chia sẻ liên kết lưu toàn bộ cấu hình đang chỉnh.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-ico">📊</div>
+          <h3>Tổng quan &amp; tra cứu</h3>
+          <p>Bảng toàn bộ 144 shader (sắp xếp, lọc theo nhóm / GLSL / yêu thích / keyword / property), bảng 21 material mẫu xem được từng thuộc tính, chỉ mục keyword &amp; property dùng chung.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-ico">⭐</div>
+          <h3>Yêu thích, gần đây &amp; tiện ích</h3>
+          <p>Đánh dấu ★ yêu thích, lịch sử xem gần đây, đếm thuộc tính đã sửa với nút hoàn tác từng property, phím tắt nhanh (<code>/</code>, <code>?</code>, <code>F</code>, <code>Esc</code>), hỗ trợ điện thoại.</p>
+        </article>
+      </div>
+      <p class="disclaimer">Công cụ phục vụ học tập/dịch ngược (ADR). Phần xem trước là <b>mô phỏng tham số</b>, không phải GLSL gốc của game; công cụ không ghi đè hay repack bundle của Free Fire.</p>
+    </section>
+
+    <section class="detail" id="detail" hidden>
+      <div class="shader-head">
+        <div class="sh-left">
+          <div class="crumb" id="crumb">BRMobile / Avatar</div>
+          <h2 id="shaderTitle">—</h2>
+          <div class="meta-row" id="metaRow"></div>
+        </div>
+        <div class="sh-right">
+          <div class="sh-actions">
+            <button class="btn btn-ghost act-btn" id="prevBtn" title="Shader trước (←)" aria-label="Shader trước">‹</button>
+            <button class="btn btn-ghost act-btn" id="nextBtn" title="Shader sau (→)" aria-label="Shader sau">›</button>
+            <button class="btn btn-ghost act-btn" id="favBtn" title="Yêu thích / bỏ yêu thích (phím F)" aria-label="Yêu thích">★</button>
+            <button class="btn btn-ghost act-btn" id="shareBtn" title="Sao chép liên kết chia sẻ cấu hình hiện tại" aria-label="Chia sẻ liên kết">🔗</button>
+            <div class="export-wrap">
+              <button class="btn btn-primary" id="exportBtn">⬇ Xuất file <span class="caret">▾</span></button>
+              <div class="menu" id="exportMenu" hidden>
+                <button data-export="shaderlab"><b>ShaderLab .shader</b><span>Template Unity CG để học / dựng lại</span></button>
+                <button data-export="matjson"><b>material.json</b><span>Cấu hình material hiện tại (JSON)</span></button>
+                <button data-export="mattxt"><b>material.txt</b><span>Định dạng material trích từ game</span></button>
+                <button data-export="report"><b>Báo cáo .md</b><span>Phân tích shader + cấu hình hiện tại (Markdown)</span></button>
+                <button data-export="copyjson"><b>Sao chép JSON</b><span>Copy nhanh vào clipboard</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="make">Tạo &amp; Xem trước</button>
+        <button class="tab" data-tab="structure">Cấu trúc</button>
+        <button class="tab" data-tab="glsl">GLSL</button>
+      </nav>
+
+      <!-- ============ TAB: MAKE ============ -->
+      <section class="tab-pane" id="tab-make">
+        <div class="make-grid">
+          <div class="preview-col">
+            <div class="card preview-card">
+              <div class="preview-stage" id="previewStage">
+                <canvas id="glCanvas"></canvas>
+                <div class="stage-fallback" id="stageFallback" hidden>
+                  <div class="fb-ico">🧊</div>
+                  <b>Không khởi tạo được WebGL</b>
+                  <span>Thiết bị/trình duyệt này không hỗ trợ WebGL. Bạn vẫn dùng được tab Cấu trúc, GLSL và Xuất file.</span>
+                </div>
+                <div class="stage-top">
+                  <span class="badge" id="previewModeBadge">Mô phỏng</span>
+                  <span class="badge badge-dim" id="previewFps">WebGL</span>
+                </div>
+                <div class="stage-tools">
+                  <button type="button" class="stage-btn" id="stageShot" title="Chụp ảnh preview (PNG)" aria-label="Chụp ảnh preview">📷</button>
+                  <button type="button" class="stage-btn" id="stageFull" title="Xem toàn màn hình (Esc để thoát)" aria-label="Toàn màn hình">⛶</button>
+                </div>
+                <div class="stage-hint" id="stageHint">Kéo để xoay</div>
+              </div>
+              <div class="preview-opts">
+                <label class="opt-check"><input type="checkbox" id="optSpin" checked><span>Xoay</span></label>
+                <label class="opt-check"><input type="checkbox" id="optNight"><span>Ban đêm</span></label>
+                <label class="opt-check" id="wrapSpectator"><input type="checkbox" id="optSpectator"><span>Spectator</span></label>
+                <label class="opt-check"><input type="checkbox" id="optOutline"><span>Outline</span></label>
+                <label class="opt-check"><input type="checkbox" id="optWire"><span>Lưới</span></label>
+                <label class="opt-check opt-rainbow" title="Mô phỏng hiệu ứng cầu vồng 7 màu phát sáng (giống bản mod dvi đã tạo): thân nhân vật + súng đổi màu theo thời gian"><input type="checkbox" id="optRainbow"><span>Cầu vồng 7 màu</span></label>
+                <div class="opt-sep"></div>
+                <span class="tint-ctl">
+                  <label class="opt-inline opt-color" title="Màu mô phỏng — chọn bất kỳ màu nào, chỉ ảnh hưởng bản xem trước">Màu
+                    <input type="color" id="optTint" value="#ff8a3d" aria-label="Màu mô phỏng">
+                  </label>
+                  <button type="button" class="tint-btn on" id="optTintAuto" title="Bật: tự lấy màu từ shader (tô màu sống động nếu shader mặc định trắng) · Tắt: dùng màu bạn chọn">Tự động</button>
+                  <button type="button" class="tint-btn tint-rand" id="optTintRand" title="Chọn ngẫu nhiên một màu sống động" aria-label="Màu ngẫu nhiên">🎲</button>
+                </span>
+                <div class="opt-sep"></div>
+                <label class="opt-inline">Dáng
+                  <select id="optModel"><option value="character">Nhân vật + súng</option><option value="auto">Tự động</option><option value="sphere">Cầu</option><option value="capsule">Trụ</option><option value="torus">Vòng</option></select>
+                </label>
+                <label class="opt-inline" title="Phông nền mô phỏng (chỉ ảnh hưởng bản xem trước)">Nền
+                  <select id="optEnv"><option value="0">Tối</option><option value="1">Studio</option><option value="2">Hoàng hôn</option><option value="3">Bắc cực</option><option value="4">Neon</option></select>
+                </label>
+              </div>
+              <div class="effect-chips" id="effectChips"></div>
+              <p class="fineprint">Mô phỏng theo đúng tên/bounds Property của shader — không phải GLSL gốc của game. Nhân vật + súng là <b>mô hình low-poly tự dựng</b> (không phải model gốc trong game). <span id="noGlslNote" hidden>Shader này chỉ có ParsedForm (không có GLSL đầy đủ trong bundle chính).</span></p>
+            </div>
+
+            <div class="card export-card">
+              <div class="card-head">
+                <h3>Xuất cấu hình</h3>
+                <span class="card-sub">Tạo từ tham số hiện tại</span>
+              </div>
+              <div class="export-grid">
+                <button class="export-tile" data-export="shaderlab"><b>.shader</b><span>Unity ShaderLab template</span></button>
+                <button class="export-tile" data-export="matjson"><b>.json</b><span>Material config</span></button>
+                <button class="export-tile" data-export="mattxt"><b>.txt</b><span>FFVN material style</span></button>
+                <button class="export-tile" data-export="report"><b>.md</b><span>Báo cáo phân tích</span></button>
+                <button class="export-tile" data-export="copyjson"><b>Copy</b><span>JSON vào clipboard</span></button>
+                <button class="export-tile" id="importBtn"><b>📥 Nhập</b><span>Nạp material.json đã lưu</span></button>
+                <input type="file" id="importFile" accept=".json,application/json" hidden>
+              </div>
+            </div>
+          </div>
+
+          <div class="props-col">
+            <div class="card">
+              <div class="card-head">
+                <h3>Thuộc tính Material</h3>
+                <span class="card-sub" id="propCount">0 properties</span>
+              </div>
+              <div class="prop-tools">
+                <input type="search" id="propFilter" placeholder="Lọc thuộc tính…" autocomplete="off">
+                <button class="btn btn-sm" id="onlyModified" title="Chỉ hiện thuộc tính đã sửa so với mặc định">Đã sửa <b id="modCount">0</b></button>
+                <button class="btn btn-sm" id="randProps" title="Ngẫu nhiên hoá các thuộc tính Range &amp; Color">🎲</button>
+                <button class="btn btn-sm" id="resetProps" title="Đặt lại toàn bộ shader về mặc định">Mặc định</button>
+              </div>
+              <div class="mat-sample-row" id="matSampleRow" hidden>
+                <label for="matSampleSel">Material mẫu của shader này</label>
+                <div class="row">
+                  <select id="matSampleSel"></select>
+                  <button class="btn btn-sm btn-accent" id="applyMatBtn">Áp dụng</button>
+                </div>
+              </div>
+              <div class="props-scroll" id="propsBox"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Texture &amp; Keyword</h3>
+                <span class="card-sub">ảnh hưởng bản xem trước</span>
+              </div>
+              <div class="opt-block">
+                <label class="opt-label" for="texKind">Họa tiết texture chính <code id="texKindName">_MainTex</code> (mô phỏng)</label>
+                <div class="row">
+                  <select id="texKind">
+                    <option value="0">Trắng (white)</option>
+                    <option value="1">Lưới UV (checker)</option>
+                    <option value="2">Da (skin)</option>
+                    <option value="3">Vải (fabric)</option>
+                    <option value="4">Gradient neon</option>
+                    <option value="5">Ảnh tải lên…</option>
+                  </select>
+                  <label class="btn btn-sm file-btn" id="texUploadLbl">Chọn ảnh<input type="file" id="texUpload" accept="image/*" hidden></label>
+                </div>
+                <div class="tex-custom" id="texCustomRow" hidden>
+                  <span id="texCustomName">chưa có ảnh</span>
+                  <button class="btn btn-sm" id="clearTex">Bỏ ảnh</button>
+                </div>
+              </div>
+              <div class="opt-block" id="dissolveBlock" hidden>
+                <label class="opt-label" for="optDissolve">Độ tan biến (dissolve) <b id="dissolveVal">0.35</b></label>
+                <input type="range" id="optDissolve" min="0" max="1" step="0.01" value="0.35">
+              </div>
+              <div class="opt-block">
+                <div class="opt-label">Keyword đang bật <small>(xuất vào shaderKeywords)</small></div>
+                <div class="kw-toggles" id="kwToggles"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Render state (ghi đè)</h3>
+                <span class="card-sub">mặc định = theo shader</span>
+              </div>
+              <div class="state-grid">
+                <label>Cull
+                  <select id="stCull"><option value="">Theo shader</option><option value="Off">Off (2 mặt)</option><option value="Back">Back</option><option value="Front">Front</option></select>
+                </label>
+                <label>ZWrite
+                  <select id="stZWrite"><option value="">Theo shader</option><option value="On">On</option><option value="Off">Off</option></select>
+                </label>
+                <label>ZTest
+                  <select id="stZTest"><option value="">Theo shader</option><option value="LEqual">LessEqual</option><option value="Less">Less</option><option value="Greater">Greater</option><option value="Always">Always</option><option value="Equal">Equal</option></select>
+                </label>
+                <label>Blend
+                  <select id="stBlend"><option value="">Theo shader</option><option value="Opaque">Opaque (One Zero)</option><option value="SrcAlpha OneMinusSrcAlpha">SrcAlpha OneMinusSrcAlpha</option><option value="One One">Additive (One One)</option><option value="SrcAlpha One">SrcAlpha One</option><option value="One OneMinusSrcAlpha">Premultiplied</option></select>
+                </label>
+                <label>ColorMask
+                  <select id="stColorMask"><option value="">Theo shader</option><option value="RGBA">RGBA</option><option value="RGB">RGB</option><option value="RGBA (Alpha off)">RGB only</option><option value="None">None</option></select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: STRUCTURE ============ -->
+      <section class="tab-pane" id="tab-structure" hidden></section>
+
+      <!-- ============ TAB: GLSL ============ -->
+      <section class="tab-pane" id="tab-glsl" hidden></section>
+    </section>
+
+    <!-- ============ VIEW: OVERVIEW ============ -->
+    <section class="ov-view" id="viewOverview" hidden>
+      <div class="shader-head">
+        <div class="sh-left">
+          <div class="crumb">Dữ liệu · Free Fire VN 1.135.1 (OB56)</div>
+          <h2>Tổng quan dữ liệu</h2>
+          <div class="meta-row" id="ovMetaRow"></div>
+        </div>
+      </div>
+      <div class="ov-stats" id="ovStats"></div>
+      <nav class="tabs" id="ovTabs">
+        <button class="tab" data-ovsec="shaders">📋 Bảng shader</button>
+        <button class="tab" data-ovsec="materials">🧪 Material mẫu</button>
+        <button class="tab" data-ovsec="keywords">🏷️ Chỉ mục keyword</button>
+        <button class="tab" data-ovsec="props">🧩 Chỉ mục property</button>
+      </nav>
+      <div id="ovBody"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card">
+    <button class="icon-btn modal-close" id="helpClose" aria-label="Đóng">✕</button>
+    <h2>Cách dùng FFVN Shader Maker</h2>
+    <ol class="help-list">
+      <li><b>Chọn shader</b> ở danh sách bên trái (có tìm kiếm, lọc nhóm, <b>★ Yêu thích</b>, <b>🕘 Gần đây</b>), hoặc mở tab <b>Material</b> để nạp material có sẵn. Bấm ★ trên từng dòng (hoặc phím <code>F</code>) để đánh dấu yêu thích.</li>
+      <li>Tab <b>Tổng quan</b> (sidebar): mở <b>Bảng shader</b> (sắp xếp theo cột, lọc GLSL / yêu thích / keyword / property), <b>Material mẫu</b> (xem từng thuộc tính đã lưu, tải toàn bộ JSON), <b>Chỉ mục keyword</b> và <b>Chỉ mục property</b> — bấm vào một keyword/property để lọc nhanh các shader dùng nó.</li>
+      <li>Tab <b>Tạo &amp; Xem trước</b>: chỉnh các property thật (slider Range, color picker + gõ mã hex, số…). Property đã sửa có nút <b>↺</b> để hoàn tác riêng và được đếm ở nút <b>Đã sửa</b> (bấm để chỉ hiện các property đã sửa). Mô hình 3D mô phỏng đổi theo: cartoon diffuse, rim, specular, cutout, dissolve, hologram, matcap, glass, fur, ban đêm, spectator…</li>
+      <li><b>Nhân vật &amp; màu</b>: mở tool là thấy ngay shader nhân vật chính trên mô hình <b>nhân vật + súng</b> low-poly tự dựng (bấm logo để về trang chủ). <b>Dáng</b> đổi Nhân vật + súng / Tự động / Cầu / Trụ / Vòng. <b>Màu</b> chọn bất kỳ màu nào cho bản xem trước (kèm 🎲 ngẫu nhiên và “Tự động” quay lại màu theo shader); <b>Nền</b> đổi phông Tối / Studio / Hoàng hôn / Bắc cực / Neon; tick <b>Cầu vồng 7 màu</b> để mô phỏng hiệu ứng phát sáng 7 màu giống bản mod dvi. Nút <b>📷</b> trên khung xem chụp ảnh PNG, nút <b>⛶</b> bật toàn màn hình (Esc để thoát).</li>
+      <li>Bật/tắt <b>Keyword</b> và <b>Render state</b> (Cull, ZWrite, ZTest, Blend, ColorMask) để đưa vào file xuất.</li>
+      <li>Tab <b>Cấu trúc</b>: Properties gốc, SubShader, Pass, render state trích được, danh sách Keyword &amp; biến thể. Tab <b>GLSL</b>: xem <code>vp</code>/<code>fp</code> đã dịch ngược theo nhóm Keyword, tô màu cú pháp, bật/tắt xuống dòng, copy, tải biến thể hoặc tải tất cả biến thể.</li>
+      <li>Nút <b>Xuất file</b>: tải <code>.shader</code> (template Unity để học), <code>material.json</code>, <code>material.txt</code> kiểu FFVN, <code>báo cáo .md</code>, hoặc copy JSON. Nút <b>📥 Nhập</b> nạp lại file <code>material.json</code> đã lưu (hoặc file material mẫu tải từ tab Tổng quan). Nút <b>🔗</b> sao chép liên kết chia sẻ: mở liên kết đó sẽ tự khôi phục shader, property đã sửa, keyword, render state và tùy chọn xem trước.</li>
+      <li><b>Điều hướng nhanh</b>: nút <b>‹ ›</b> cạnh ★ để sang shader trước/sau trong danh sách đang lọc; nút <b>🎲</b> trên thanh tiêu đề mở shader ngẫu nhiên; nút <b>Mặc định</b> đặt lại toàn bộ, nút <b>🎲</b> cạnh “Đã sửa” ngẫu nhiên hoá Range/Color, nút <b>↺</b> trên từng property hoàn tác riêng.</li>
+    </ol>
+    <h3>Phím tắt</h3>
+    <ul class="help-list">
+      <li><code>/</code> — tìm shader nhanh · <code>?</code> — mở bảng hướng dẫn này · <code>F</code> — bật/tắt yêu thích shader đang xem · <code>R</code> — mở shader ngẫu nhiên · <code>←</code>/<code>→</code> — shader trước/sau · <code>1</code>/<code>2</code>/<code>3</code> — chuyển tab Tạo / Cấu trúc / GLSL · <code>Esc</code> — đóng modal, thoát toàn màn hình hoặc đóng sidebar.</li>
+    </ul>
+    <h3>Lưu ý trung thực</h3>
+    <ul class="help-list">
+      <li>Dữ liệu trích từ bundle game (UnityFS) nên GLSL là bản <b>đã biên dịch &amp; dịch ngược</b> (tên biến <code>u_xlat*</code>), không phải source ShaderLab gốc.</li>
+      <li>Shader chỉ có trong bundle avatar/pet (Cloth, DefaultAvatar, Skin, …) không kèm GpuProgram nên không có GLSL; thẻ <b>Form</b> đánh dấu điều này. Một phần bounds/default được lấy từ file <code>02_CAU_TRUC…</code> hoặc suy luận (có ghi chú).</li>
+      <li>Bản xem trước là <b>mô phỏng theo tham số</b> để hình dung tác dụng của property — không chạy GLSL gốc trong game; màu tự động, phông nền, texture thủ tục chỉ phục vụ minh hoạ.</li>
+      <li>File <code>.shader</code> xuất ra là template CG đơn giản hoá để học/dùng trong project Unity của riêng bạn, không dùng để repack hay ghi đè bundle của Free Fire.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="character.js"></script>
+<script src="preview.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
