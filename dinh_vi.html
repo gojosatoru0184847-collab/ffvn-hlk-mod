@@ -407,7 +407,7 @@ table.tbl td.mname{font-family:var(--mono); font-size:11.5px; color:#cfdaeb; ove
   <section class="sec" id="day-du">
     <div class="sec-head">
       <h2>Gói đầy đủ “xanh đồ + súng” gồm gì</h2>
-      <p>Dựng từ contentcache 1.131.3 · 52 file asset + README · 398 MB</p>
+      <p>Dựng từ contentcache 1.131.3 · 188 file asset + README · 398 MB</p>
     </div>
     <div class="grid2">
       <div class="card">
@@ -483,10 +483,10 @@ table.tbl td.mname{font-family:var(--mono); font-size:11.5px; color:#cfdaeb; ove
       <div class="card zip-card">
         <div class="zip-top">
           <span class="zip-ico ok" style="background:rgba(56,207,255,.12);color:#a5ebff">✓</span>
-          <div><h3>contentcache (Optional/android)</h3><div class="meta">Android 1.131.3 · cache gốc · 473 file · 1,08 GB</div></div>
+          <div><h3>contentcache (Optional/android)</h3><div class="meta">Android 1.131.3 · cache gốc · 1.505 file · 3,8 GB</div></div>
         </div>
         <div><span class="tag b">Gốc gói 1.131.3</span> <span class="tag">Không có XRay</span> <span class="tag v">175 pathID trùng 1.135.1</span></div>
-        <p>Cache gốc FFVN Android 1.131.3: <code>versioninfo</code> = <code>1313_ASTC</code> / <code>1215</code>; 177 entry trong <code>gameassetbundles</code>, <code>fileinfo</code> 132.788 B (CRC32 <code>7470296a</code>). Bundle <code>shaders.aAAwq…~3D</code> 1.036.784 B, CRC32 <code>02c53c9b</code>, SHA-1 khớp tên file; 153 shader tên rỗng, <b>0 shader XRay/VietMagic</b>.</p>
+        <p>Cache gốc FFVN Android 1.131.3: <code>versioninfo</code> = <code>1313_ASTC</code> / <code>1215</code>; 1.165 entry trong <code>gameassetbundles</code>, <code>fileinfo</code> 132.788 B (CRC32 <code>7470296a</code>). Bundle <code>shaders.aAAwq…~3D</code> 1.036.784 B, CRC32 <code>02c53c9b</code>, SHA-1 khớp tên file; 153 shader tên rỗng, <b>0 shader XRay/VietMagic</b>.</p>
         <ul>
           <li>175 object (153 Shader + 21 Material + 1 AssetBundle), <b>cùng thứ tự pathID</b> với bundle 1.135.1 → gắn XRay vào đúng 47 slot.</li>
           <li>Có đủ 3,9 GB tài nguyên: 76 bundle avatar + <code>commonab_shader</code> + 1.443 bundle khác; không có <code>Tdz1~Mod~3D</code> và không chứa file DVI.</li>
@@ -610,7 +610,7 @@ table.tbl td.mname{font-family:var(--mono); font-size:11.5px; color:#cfdaeb; ove
     <div class="card">
       <ol class="steps">
         <li><b>Mở trình quản lý file</b> (ZArchiver, MT Manager…) vào <code>Android/data/com.garena.ffvn/files/contentcache/Optional/android/</code>. Nếu không thấy thư mục <code>Android/data</code>, dùng trình quản lý file có quyền truy cập thư mục dữ liệu ứng dụng.</li>
-        <li><b>Sao lưu file gốc:</b> copy <code>fileinfo</code> và <code>gameassetbundles/shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</code> ra thư mục khác (đặt tên <code>fileinfo.goc</code>, <code>shaders.goc</code>). Nếu định dùng <b>gói đầy đủ</b>, sao lưu cả thư mục <code>contentcache/Optional/android</code> (hoặc tối thiểu 49 bundle + <code>optionalavatarres_commonab_shader</code> sẽ bị ghi đè).</li>
+        <li><b>Sao lưu file gốc:</b> copy <code>fileinfo</code> và <code>gameassetbundles/shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</code> ra thư mục khác (đặt tên <code>fileinfo.goc</code>, <code>shaders.goc</code>). Nếu định dùng <b>gói đầy đủ</b>, sao lưu cả thư mục <code>contentcache/Optional/android</code> (hoặc tối thiểu 188 file + <code>optionalavatarres_commonab_shader</code> sẽ bị ghi đè).</li>
         <li><b>Giải nén đúng gói theo phiên bản:</b> game <b>1.135.1</b> dùng <code>DinhVi7Mau_FFVN_ADR_1.135.1.zip</code>; game <b>1.131.3</b> dùng <code>DinhVi7Mau_FFVN_Android_1.131.3.zip</code> (shader) hoặc <code>DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</code> (đầy đủ). Copy thư mục <code>com.garena.ffvn</code> trong zip đè vào <code>Android/data/</code> (chọn gộp + ghi đè), hoặc copy tay từng file vào đúng đường dẫn cũ.<small>Không trộn gói 1.135.1 với 1.131.3. Với 2 gói 1.131.3, <code>fileinfo</code> là bản gốc contentcache (không sửa) — phần thay đổi nằm ở các bundle. Gói đầy đủ thay 188 file (124 bundle vũ khí + 61 avatar + shaders chính + commonab_shader); chỉ copy <code>fileinfo</code> nếu máy đúng bản 1.131.3.</small></li>
         <li><b>Đóng hẳn game</b> (vuốt khỏi đa nhiệm) rồi mở lại, vào trận/đấu trường để xem hiệu ứng. Nếu game tải lại bundle gốc (do kiểm tra phiên bản), copy đè lại các file đã thay.</li>
       </ol>
