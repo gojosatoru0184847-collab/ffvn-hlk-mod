@@ -59,6 +59,11 @@ function optsFromUi() {
 folder.addEventListener('change', async function () {
   var all = Array.from(folder.files || []);
   files = [];
+  var pickTitle = $('#pickTitle'), pickSub = $('#pickSub'), pickBox = $('#pickBox');
+  var firstPath = (all[0] && all[0].webkitRelativePath) || '';
+  var topName = firstPath ? firstPath.split('/')[0] : 'Thư mục đã chọn';
+  pickTitle.textContent = 'Đang quét ' + topName + '…';
+  pickSub.textContent = all.length + ' file';
   setProgress(0, 'Đang lọc ' + all.length + ' file…');
   for (var i = 0; i < all.length; i++) {
     var f = all[i];
@@ -69,7 +74,16 @@ folder.addEventListener('change', async function () {
     if (i % 50 === 0) setProgress(0, 'Đang lọc ' + (i + 1) + '/' + all.length + '…');
   }
   run.disabled = files.length === 0;
-  setProgress(0, 'Sẵn sàng: ' + files.length + ' bundle UnityFS (trong ' + all.length + ' file).');
+  if (files.length > 0) {
+    pickTitle.textContent = topName + ' · ' + files.length + ' bundle';
+    pickSub.textContent = all.length + ' file · sẵn sàng vá';
+    pickBox.classList.add('done');
+  } else {
+    pickTitle.textContent = topName + ' · không có bundle UnityFS';
+    pickSub.textContent = 'Chọn đúng thư mục contentcache/Optional/android';
+    pickBox.classList.remove('done');
+  }
+  setProgress(0, files.length ? 'Sẵn sàng: ' + files.length + ' bundle UnityFS (trong ' + all.length + ' file).' : 'Không tìm thấy bundle UnityFS trong thư mục đã chọn.');
 });
 run.addEventListener('click', async function () {
   run.disabled = true;
@@ -109,4 +123,51 @@ run.addEventListener('click', async function () {
     result.innerHTML = '<div class="report">LỖI: ' + String(e && e.stack || e) + '</div>';
   } finally { run.disabled = false; }
 });
+})();
+
+// chon mau bang 1 cham (vong mau + mau tuy chon)
+(function () {
+  var colorInput = document.getElementById('color');
+  var picked = document.getElementById('picked');
+  var customSw = document.getElementById('customSw');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('#swatches .sw[data-mode]'));
+  var PRESETS = presetBtns.filter(function (b) { return b.dataset.mode === 'solid'; }).map(function (b) { return b.dataset.color.toLowerCase(); });
+  function setMode(mode) {
+    var r = document.querySelector('input[name=mode][value=' + mode + ']');
+    if (r) r.checked = true;
+  }
+  function render() {
+    var mode = document.querySelector('input[name=mode]:checked').value;
+    var hex = (colorInput.value || '#38cfff').toLowerCase();
+    var isPreset = PRESETS.indexOf(hex) >= 0;
+    presetBtns.forEach(function (b) {
+      var on = b.dataset.mode === 'cycle' ? mode === 'cycle'
+        : mode === 'solid' && (b.dataset.color || '').toLowerCase() === hex;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    customSw.setAttribute('aria-pressed', mode === 'solid' && !isPreset ? 'true' : 'false');
+    if (mode === 'cycle') {
+      picked.innerHTML = 'Đang chọn: <b>7 màu tự động</b> · đổi màu theo nhịp';
+    } else {
+      picked.innerHTML = 'Đang chọn: <b>1 màu</b> <span class="dot" style="background:' + hex + '"></span><b>' + hex + '</b>';
+    }
+  }
+  presetBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.dataset.mode;
+      setMode(mode);
+      if (mode === 'solid' && b.dataset.color) colorInput.value = b.dataset.color;
+      render();
+    });
+  });
+  colorInput.addEventListener('input', function () { setMode('solid'); render(); });
+  document.getElementById('resetAdv').addEventListener('click', function () {
+    [['intensity', 0.8], ['opacity', 0.4], ['outline', 1.2]].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (!el) return;
+      el.value = p[1];
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  render();
 })();

@@ -3,928 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FFVN Định Vị 7 Màu — Android 1.135.1 &amp; 1.131.3 (OB56)</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#070a10">
+<meta name="theme-color" content="#07070e">
+<title>Định vị 7 màu — FFVN Android 1.131.3</title>
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="Bản định vị 7 màu (X-Ray + outline) cho Free Fire VN Android 1.135.1 (OB56) và 1.131.3 (contentcache): 2 gói shader nhẹ + gói đầy đủ xanh đồ + súng, mô phỏng hiệu ứng, bảng màu, cách cài và kết quả kiểm chứng.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4d4d'/%3E%3Cstop offset='.2' stop-color='%23ff9a2e'/%3E%3Cstop offset='.4' stop-color='%23ffe14d'/%3E%3Cstop offset='.6' stop-color='%234dff7a'/%3E%3Cstop offset='.8' stop-color='%2338cfff'/%3E%3Cstop offset='1' stop-color='%23c46bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1019'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='url(%23g)'/%3E%3Cpath d='M32 6v10M32 48v10M6 32h10M48 32h10' stroke='url(%23g)' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#070a10; --bg2:#0c111b; --panel:#101725; --panel2:#162033; --panel3:#1c2942;
-  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16);
-  --txt:#e9eff9; --muted:#8d9bb2; --muted2:#68758c;
-  --red:#ff4d4d; --orange:#ff9a2e; --yellow:#ffe14d; --green:#4dff7a; --cyan:#38cfff; --indigo:#6b7bff; --purple:#c46bff;
-  --radius:18px; --radius-sm:11px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
-  --rain:linear-gradient(90deg,#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{margin:0;padding:0}
-body{
-  min-height:100vh; color:var(--txt); font-family:var(--sans); font-size:15px; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  background:
-    radial-gradient(1000px 520px at 86% -8%, rgba(56,207,255,.11), transparent 60%),
-    radial-gradient(900px 520px at -10% 4%, rgba(255,77,77,.10), transparent 60%),
-    radial-gradient(900px 520px at 50% 112%, rgba(196,107,255,.08), transparent 60%),
-    var(--bg);
-}
-::selection{background:rgba(255,122,26,.35);color:#fff}
+:root{--bg:#07070e;--panel:#0f0f1c;--panel2:#161626;--line:#1c1c2e;--line2:#26263c;--muted:#7a7aa8;--dim:#b0b0d0;--text:#eaeaf8;--gold:#f5c451;--gold2:#ff9a2e;--cyan:#38cfff;--violet:#a855f7;--red:#ff4d4d;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 480px at 88% -6%,rgba(245,196,81,.10),transparent 60%),radial-gradient(800px 460px at -8% 2%,rgba(56,207,255,.09),transparent 60%),var(--bg)}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px;color:#ffe0bd;overflow-wrap:anywhere}
-h1,h2,h3,h4{margin:0;line-height:1.22}
-p{margin:0}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-
-/* topbar */
-.top{
-  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:12px; min-height:60px; padding:8px 18px;
-  background:rgba(7,10,16,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line);
-}
-.brand{display:flex; align-items:center; gap:11px; min-width:0}
-.brand-mark{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex:none; background:#0d1524; border:1px solid var(--line2); position:relative; overflow:hidden}
-.brand-mark::before{content:""; position:absolute; inset:-40%; background:conic-gradient(#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff,#ff4d4d); animation:spin 7s linear infinite; opacity:.95}
-.brand-mark::after{content:""; position:absolute; inset:5px; border-radius:8px; background:#0b111c}
-.brand-mark i{position:relative; z-index:1; width:10px; height:10px; border-radius:50%; background:#fff; box-shadow:0 0 12px #fff}
-@keyframes spin{to{transform:rotate(360deg)}}
-.brand-text{display:flex; flex-direction:column; min-width:0}
-.brand-text strong{font-size:15.5px; letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.brand-text span{font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.top-links{margin-left:auto; display:flex; align-items:center; gap:8px; flex:none}
-.pill{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:99px; border:1px solid var(--line2); background:var(--panel); color:var(--muted); white-space:nowrap}
-.pill-ok{color:#9df3c8; border-color:rgba(77,255,122,.3); background:rgba(77,255,122,.08)}
-.pill-ok::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green)}
-.pill-warn{color:#ffd9a0; border-color:rgba(255,154,46,.32); background:rgba(255,154,46,.09)}
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 15px; border-radius:11px;
-  border:1px solid var(--line2); background:var(--panel2); color:var(--txt); font-weight:650; font-size:13.5px; line-height:1.3;
-  white-space:nowrap; transition:.15s;
-}
-.btn:hover{border-color:rgba(255,255,255,.3); background:var(--panel3); transform:translateY(-1px)}
-.btn-primary{border-color:transparent; color:#150902; background:linear-gradient(120deg,#ffb347,#ff6a2a 55%,#ff3d6e); box-shadow:0 8px 24px rgba(255,106,42,.28)}
-.btn-primary:hover{filter:brightness(1.07); background:linear-gradient(120deg,#ffb347,#ff6a2a 55%,#ff3d6e)}
-.btn-accent{border-color:rgba(56,207,255,.35); background:rgba(56,207,255,.1); color:#a5ebff}
-.btn-accent:hover{background:rgba(56,207,255,.18)}
-.btn-cyan{border-color:transparent; color:#07111c; background:linear-gradient(120deg,#38cfff,#6b7bff 55%,#c46bff); box-shadow:0 8px 24px rgba(56,207,255,.24)}
-.btn-cyan:hover{filter:brightness(1.07); background:linear-gradient(120deg,#38cfff,#6b7bff 55%,#c46bff)}
-.btn-rain{border-color:transparent; color:#0a0714; background:var(--rain); box-shadow:0 8px 24px rgba(196,107,255,.26)}
-.btn-rain:hover{filter:brightness(1.08); background:var(--rain)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 44px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.brand{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.pill{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);white-space:nowrap}
+.pill.gold{color:var(--gold);border-color:rgba(245,196,81,.35);background:rgba(245,196,81,.08)}
+.hero{border:1px solid var(--line);border-radius:22px;padding:26px 22px;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);margin-bottom:16px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(30px,7vw,42px);line-height:1.05;letter-spacing:-1px;margin:10px 0 8px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--gold2) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--dim)}
+.actions{display:grid;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 18px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);font-weight:800;font-size:15.5px;transition:transform .15s,border-color .15s}
+.btn:active{transform:scale(.985)}
+.btn-gold{border-color:transparent;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#140d02}
+.btn-cyan{border-color:transparent;background:linear-gradient(120deg,#8fe4ff,#c9b6ff);color:#0a1420}
 .btn-ghost{background:transparent}
-.card .btn{max-width:100%; white-space:normal; overflow-wrap:anywhere}
-.top-link{display:inline-flex; padding:7px 11px; border-radius:9px; font-size:13px; font-weight:650; color:var(--muted); border:1px solid transparent}
-.top-link:hover{color:#fff; border-color:var(--line); background:rgba(255,255,255,.04)}
-
-/* layout */
-.wrap{max-width:1200px; margin:0 auto; padding:0 18px}
-.hero{padding:30px 0 16px}
-.hero-badge{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; color:#ffd7b0; background:rgba(255,154,46,.1); border:1px solid rgba(255,154,46,.28); padding:5px 11px; border-radius:99px}
-.hero-badge i{width:7px; height:7px; border-radius:50%; background:var(--orange); box-shadow:0 0 9px var(--orange)}
-.hero h1{font-size:clamp(29px,4.8vw,50px); letter-spacing:-.9px; margin:14px 0 12px; line-height:1.08}
-.hero h1 span{background:var(--rain); -webkit-background-clip:text; background-clip:text; color:transparent}
-.hero .lead{color:var(--muted); max-width:840px; font-size:15px}
-.hero .lead b{color:#dfe7f5; font-weight:650}
-.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
-.stats{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:22px}
-.stat{padding:11px 13px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--panel)}
-.stat b{display:block; font-size:21px; letter-spacing:-.3px; line-height:1.2; color:#fff; font-weight:780}
-.stat span{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.65px; color:var(--muted); font-weight:750; margin-top:3px}
-.stat small{display:block; font-size:11px; color:var(--muted2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.stat.c1 b{color:#ff8f8f}.stat.c2 b{color:#ffbf7a}.stat.c3 b{color:#ffec8a}.stat.c4 b{color:#93ffab}.stat.c5 b{color:#8fe4ff}.stat.c6 b{color:#d9b3ff}
-
-.warn{
-  display:flex; gap:12px; align-items:flex-start; margin:18px 0 0; padding:13px 15px; border-radius:15px;
-  border:1px solid rgba(255,77,77,.34); background:linear-gradient(120deg,rgba(255,77,77,.13),rgba(255,154,46,.06));
-}
-.warn-ico{flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:rgba(255,77,77,.2); color:#ffb4b4; font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:22px;line-height:1.2;color:#fff}
+.stat span{font-size:12px;color:var(--muted)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px 18px 16px;margin-top:14px}
+.card h2{font-size:17px;margin:0 0 10px;letter-spacing:-.2px}
+.card ul{margin:0;padding-left:20px;color:var(--dim)}
+.card li{margin:5px 0}
+.card li b{color:var(--text)}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.steps li{position:relative;padding:12px 14px 12px 48px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--dim);font-size:14.5px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.warn{display:flex;gap:12px;margin-top:16px;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,77,77,.32);background:linear-gradient(120deg,rgba(255,77,77,.12),rgba(255,154,46,.05));font-size:14px;color:#e8cccc}
 .warn b{color:#ffd2d2}
-.warn p{font-size:13px; color:#e6c9c9; margin-top:2px}
-
-.sec{padding-top:26px}
-.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap}
-.sec-head h2{font-size:20px; letter-spacing:-.3px}
-.sec-head p{font-size:13px; color:var(--muted)}
-.grid2{display:grid; grid-template-columns:1.25fr .9fr; gap:16px}
-.grid2b{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
-.ver-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px}
-.ver-bar .lbl{font-size:11.5px; color:var(--muted2); margin-right:2px}
-.ver-btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:7px 12px; border-radius:10px;
-  border:1px solid var(--line2); background:rgba(255,255,255,.03); color:var(--muted); font-size:12.5px; font-weight:700; line-height:1.3; transition:.15s;
-}
-.ver-btn:hover{color:#fff; border-color:rgba(255,255,255,.3)}
-.ver-btn[aria-pressed="true"]{color:#0a1420; background:linear-gradient(120deg,#8fe4ff,#c9b6ff); border-color:transparent; box-shadow:0 6px 18px rgba(56,207,255,.2)}
-.card{
-  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)), var(--panel);
-  border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 14px 36px rgba(0,0,0,.18); min-width:0;
-}
-.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
-.card-head h3{font-size:12.5px; text-transform:uppercase; letter-spacing:.95px; color:var(--muted); font-weight:800}
-.card-head .sub{font-size:11.5px; color:var(--muted2); white-space:nowrap}
-.dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:0}
-
-/* demo */
-.demo-canvas-wrap{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line2); background:#05080e; min-width:0; width:100%}
-#demoCanvas{display:block; width:100%; max-width:100%; height:auto; aspect-ratio:16/9; touch-action:manipulation}
-.demo-tag{position:absolute; left:12px; top:12px; display:flex; gap:6px; flex-wrap:wrap; pointer-events:none}
-.demo-tag span{font-size:10.5px; font-weight:750; letter-spacing:.4px; padding:4px 8px; border-radius:8px; background:rgba(5,8,14,.72); border:1px solid var(--line2); color:#cfd9ea; backdrop-filter:blur(6px)}
-.demo-tag span.on{color:#0a0f18; background:var(--rain); border-color:transparent}
-.demo-ctrl{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:12px}
-.switch{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:650; cursor:pointer; user-select:none}
-.switch input{position:absolute; opacity:0; pointer-events:none}
-.switch .track{width:40px; height:23px; border-radius:99px; background:#222e45; border:1px solid var(--line2); position:relative; transition:.18s; flex:none}
-.switch .track::after{content:""; position:absolute; left:2px; top:2px; width:17px; height:17px; border-radius:50%; background:#93a3bc; transition:.18s}
-.switch input:checked + .track{background:linear-gradient(90deg,#ff6a2a,#38cfff); border-color:transparent}
-.switch input:checked + .track::after{left:19px; background:#fff; box-shadow:0 0 10px rgba(255,255,255,.75)}
-.switch input:focus-visible + .track{outline:2px solid var(--cyan); outline-offset:2px}
-.legend{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
-.lg{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:4px 9px 4px 6px; border-radius:99px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:#d7e0ef}
-.lg i{width:11px; height:11px; border-radius:50%; display:inline-block; box-shadow:0 0 8px currentColor}
-.demo-note{font-size:12px; color:var(--muted2); margin-top:10px}
-.formula{margin-top:10px; padding:9px 11px; border-radius:10px; background:#0a111d; border:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:#a9d8ff; overflow-x:auto; white-space:normal; overflow-wrap:anywhere; line-height:1.6}
-
-/* file tree + lists */
-.tree{background:#0a111d; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-family:var(--mono); font-size:12px; line-height:1.75; color:#c6d4ea; overflow-x:auto; white-space:pre}
-.tree .c{color:#6f819c}.tree .g{color:#8ff0b3}.tree .o{color:#ffc27a}
-.kv{display:grid; grid-template-columns:auto 1fr; gap:5px 12px; font-size:12.5px; margin-top:12px}
-.kv dt{color:var(--muted2)}.kv dd{margin:0; font-family:var(--mono); font-size:11.5px; color:#d4deef; overflow-wrap:anywhere}
-.hash{font-family:var(--mono); font-size:11px; color:#9fb3cf; overflow-wrap:anywhere; line-height:1.5}
-ol.steps{margin:12px 0 0; padding:0; list-style:none; counter-reset:st; display:grid; gap:9px}
-ol.steps li{counter-increment:st; position:relative; padding-left:34px; font-size:13.5px; color:#d5deee}
-ol.steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:8px; display:grid; place-items:center; background:rgba(56,207,255,.13); border:1px solid rgba(56,207,255,.3); color:#9fe8ff; font-size:12px; font-weight:800}
-ol.steps li b{color:#fff}
-ul.checks{list-style:none; margin:0; padding:0; display:grid; gap:8px}
-ul.checks li{position:relative; padding-left:27px; font-size:13.5px; color:#d3dcea}
-ul.checks li::before{content:"✓"; position:absolute; left:0; top:0; width:19px; height:19px; border-radius:6px; display:grid; place-items:center; font-size:11.5px; font-weight:900; color:#0a1a10; background:var(--green)}
-ul.checks li.warnli::before{content:"!"; background:var(--orange); color:#1d0d00}
-ul.checks li b{color:#fff}
-ul.checks li small{display:block; color:var(--muted2); font-size:12px}
-
-/* table */
-.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:13px}
-table.tbl{width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px}
-table.tbl th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.7px; color:var(--muted2); font-weight:800; padding:10px 12px; background:rgba(255,255,255,.03); border-bottom:1px solid var(--line); white-space:nowrap}
-table.tbl td{padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.05); vertical-align:middle}
-table.tbl tr:last-child td{border-bottom:0}
-table.tbl td.idx{font-family:var(--mono); color:#9fe8ff}
-table.tbl td.mname{font-family:var(--mono); font-size:11.5px; color:#cfdaeb; overflow-wrap:anywhere}
-.sw{display:inline-flex; align-items:center; gap:7px; font-weight:650; white-space:nowrap}
-.sw i{width:15px; height:15px; border-radius:5px; display:inline-block; border:1px solid rgba(255,255,255,.25)}
-.rgb{font-family:var(--mono); font-size:11px; color:var(--muted2); white-space:nowrap}
-
-/* zip cards */
-.zip-card{display:flex; flex-direction:column; gap:10px}
-.zip-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.zip-ico{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; flex:none; font-size:18px; border:1px solid var(--line2)}
-.zip-ico.ok{background:rgba(77,255,122,.1); color:#93ffab}
-.zip-ico.lock{background:rgba(255,154,46,.12); color:#ffc27a}
-.zip-card h3{font-size:16px; letter-spacing:-.2px; overflow-wrap:anywhere}
-.zip-card .meta{font-size:12px; color:var(--muted2)}
-.tag{display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; letter-spacing:.35px; padding:3px 8px; border-radius:7px; border:1px solid var(--line2); background:rgba(255,255,255,.04); color:#cfd9ea; white-space:nowrap}
-.tag.g{color:#9df3c8; border-color:rgba(77,255,122,.3); background:rgba(77,255,122,.08)}
-.tag.o{color:#ffd39a; border-color:rgba(255,154,46,.32); background:rgba(255,154,46,.09)}
-.tag.b{color:#a5ebff; border-color:rgba(56,207,255,.32); background:rgba(56,207,255,.09)}
-.tag.v{color:#d9b3ff; border-color:rgba(196,107,255,.34); background:rgba(196,107,255,.1)}
-.zip-card p{font-size:13.5px; color:#cbd5e6}
-.zip-card ul{margin:0; padding-left:18px; font-size:13px; color:#c3cee0; display:grid; gap:4px}
-
-.foot{border-top:1px solid var(--line); margin-top:34px; padding:20px 0 36px; color:var(--muted2); font-size:12px; line-height:1.7}
-.foot b{color:var(--muted); font-weight:650}
-.foot a{color:#9fe8ff}
-.foot a:hover{text-decoration:underline}
-.foot .paths{font-family:var(--mono); font-size:11px; color:#8697b1; overflow-wrap:anywhere}
-
-@media (max-width:980px){
-  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .grid2,.grid2b,.grid3{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  .top{padding:8px 12px; gap:8px}
-  .top-link{display:none}
-  .pill{display:none}
-  .wrap{padding:0 12px}
-  .hero{padding-top:22px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat b{font-size:18px}
-  .card{padding:13px; border-radius:15px}
-  .actions .btn{flex:1 1 auto}
-  .ver-btn{flex:1 1 auto}
-}
+.warn .wico{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(255,77,77,.18);color:#ffb0b0;font-weight:900}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--dim);border-bottom:1px dotted var(--line2)}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <a class="brand" href="#top" aria-label="FFVN Định Vị 7 Màu">
-    <span class="brand-mark"><i></i></span>
-    <span class="brand-text">
-      <strong>FFVN Định Vị 7 Màu</strong>
-      <span>Android 1.135.1 &amp; 1.131.3 · shader-only + gói đầy đủ</span>
-    </span>
-  </a>
-  <nav class="top-links" aria-label="Điều hướng">
-    <span class="pill pill-ok">Đã kiểm chứng cấu trúc</span>
-    <a class="top-link" href="#demo">Mô phỏng</a>
-    <a class="top-link" href="#bang-mau">7 màu</a>
-    <a class="top-link" href="#cai-dat">Cài đặt</a>
-    <a class="top-link" href="mod_maker.html">Mod Maker</a>
-    <a class="btn btn-sm btn-accent" href="index.html">Shader Maker</a>
-  </nav>
-</header>
-
-<main id="top">
 <div class="wrap">
+  <div class="top">
+    <div class="brand">SF</div>
+    <span class="pill gold">HLK Mod</span>
+    <span class="pill">FFVN Android 1.131.3</span>
+  </div>
 
   <section class="hero">
-    <span class="hero-badge"><i></i>Bản định vị · X-Ray + outline 7 màu · 3 gói (2 shader-only + 1 đầy đủ)</span>
-    <h1>Định vị 7 màu cho <span>FFVN Android 1.135.1 &amp; 1.131.3</span></h1>
-    <p class="lead">Ba gói mod <b>“bản định vị”</b> cho Free Fire VN Android. Hai gói shader nhẹ: bản <b>1.135.1 (OB56)</b> dựng từ <b>FFVN ADR 7 màu.zip</b>, và bản <b>1.131.3 (contentcache)</b> giữ nguyên bundle gốc rồi thay đúng 47 slot shader stock bằng XRay 7 màu đã kiểm chứng từ gói 1.135.1 (thứ tự pathID trùng khớp 175/175) + 10 material. Gói thứ ba là bản <b>đầy đủ “xanh đồ + súng”</b> cho 1.131.3, dựng từ chính <b>contentcache/Optional/android</b>: vá thêm <b>optionalavatarres_commonab_shader</b> (25/49 shader XRay) và <b>146 bundle</b>, gán XRay + 3 property màu cho <b>2.400 material nông</b> (bỏ qua VFX/particle/scroll/glow/Glass/Preview; 58 bundle bom keo không nằm trong gói định vị). Zip DVI xanh đồ+súng bị khóa ZipCrypto nên không được dùng cho gói nào.</p>
+    <span class="eyebrow">◆ Định vị / xuyên keo</span>
+    <h1>Định vị <em>7 màu</em></h1>
+    <p>Nhìn xuyên tường thấy địch, đồng đội và vũ khí. Bản dịu mắt, <b>không đụng tường keo</b>.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ 1.135.1 (ADR) · 558 KB</a>
-      <a class="btn btn-cyan" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ 1.131.3 (contentcache) · 575 KB</a>
-      <a class="btn btn-rain" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Đầy đủ xanh đồ + súng · 298 MB</a>
-      <a class="btn btn-accent" href="#demo">▶ Xem mô phỏng 7 màu</a>
-      <a class="btn btn-ghost" href="index.html">FFVN Shader Maker</a>
+      <a class="btn btn-gold" href="mods.html#file-mod">⬇ Tải gói đầy đủ · 312 MB</a>
+      <a class="btn btn-cyan" href="mod_maker.html">🛠 Mở Mod Maker (chọn màu)</a>
+      <a class="btn btn-ghost" href="dinh_vi_chitiet.html">📄 Chi tiết kỹ thuật &amp; mô phỏng</a>
     </div>
-    <p class="demo-note" style="margin-top:10px">Thương hiệu: <b>HLK mod (hoanglam)</b></p>
     <div class="stats">
-      <div class="stat c1"><b>1.036.784</b><span>byte bundle</span><small>đúng bằng file gốc 2 gói shader</small></div>
-      <div class="stat c2"><b>175</b><span>object / bundle</span><small>giữ nguyên thứ tự pathID</small></div>
-      <div class="stat c3"><b>47 + 10</b><span>XRay + material</span><small>57/175 object được sửa</small></div>
-      <div class="stat c4"><b>25</b><span>shader XRay</span><small>trong commonab_shader · gói đầy đủ</small></div>
-      <div class="stat c5"><b>2.400</b><span>material vá</span><small>gói đầy đủ 1.131.3</small></div>
-      <div class="stat c6"><b>146</b><span>bundle</span><small>gói đầy đủ · 298 MB</small></div>
+      <div class="stat"><b>2.400</b><span>material vá</span></div>
+      <div class="stat"><b>146</b><span>bundle trong gói</span></div>
+      <div class="stat"><b>42 + 5</b><span>XRay + slot tường keo giữ nguyên</span></div>
     </div>
   </section>
 
-  <div class="warn" role="note">
-    <div class="warn-ico">!</div>
-    <div>
-      <b>Cảnh báo trước khi dùng:</b>
-      <p>Cả ba gói đều là mod can thiệp tài nguyên hiển thị (nhìn xuyên tường + viền sáng) — dùng trong game có thể vi phạm Điều khoản sử dụng và bị khóa tài khoản, bạn tự chịu rủi ro. Không có anti-ban và không có gì đảm bảo không bị ban. Cả ba gói đều <b>chưa được thử trong game</b> ở bản hiện tại; môi trường dựng gói không có thiết bị nên không kiểm chứng được trong trận. mọi kiểm chứng ở đây chỉ ở mức cấu trúc bundle, parse SerializedFile, giải mã GLSL và glslangValidator. Chỉ dùng đúng phiên bản: <b>Android 1.135.1</b> dùng gói ADR; <b>Android 1.131.3</b> dùng gói shader contentcache và/hoặc gói đầy đủ; không dùng cho iOS và không trộn gói 1.135.1 với 1.131.3. Gói đầy đủ thay nhiều bundle (208 file) nên hãy sao lưu cả thư mục <code>contentcache/Optional/android</code> trước khi cài.</p>
-    </div>
+  <div class="card">
+    <h2>Mới ở bản này</h2>
+    <ul>
+      <li><b>Dịu mắt:</b> alpha 0.40, outline 1.2, bỏ nhịp cầu vồng.</li>
+      <li><b>Bỏ tường keo:</b> 5 slot shader dùng chung với IceWall giữ nguyên bản gốc; 58 bundle tường keo không nằm trong gói định vị.</li>
+      <li><b>Không phủ xanh màn hình:</b> bỏ material Glass/kính trong suốt + Preview.</li>
+    </ul>
   </div>
 
-  <section class="sec" id="demo">
-    <div class="sec-head">
-      <h2>Mô phỏng hiệu ứng</h2>
-      <p>Mô phỏng tham số, không phải GLSL thật trong game · Canvas 2D</p>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <div class="card-head">
-          <h3>Mục tiêu đi phía sau tường</h3>
-          <span class="sub" id="demoState">X-Ray: BẬT</span>
-        </div>
-        <div class="demo-canvas-wrap">
-          <canvas id="demoCanvas" width="960" height="540" aria-label="Mô phỏng hiệu ứng định vị 7 màu"></canvas>
-          <div class="demo-tag"><span id="tagXray" class="on">X-RAY 7 MÀU</span><span id="tagRb">KHÔNG CÓ NHỊP</span></div>
-        </div>
-        <div class="demo-ctrl">
-          <label class="switch"><input type="checkbox" id="optXray" checked><span class="track"></span>Định vị 7 màu (X-Ray + outline)</label>
-          <label class="switch"><input type="checkbox" id="optRb" disabled><span class="track"></span>Nhịp 7 màu (đã bỏ ở bản dịu mắt)</label>
-          <label class="switch"><input type="checkbox" id="optMove" checked><span class="track"></span>Cho mục tiêu di chuyển</label>
-        </div>
-        <div class="legend" id="legend"></div>
-        <div class="formula">col = base·0.55 + glow·0.12 + spec·0.30 (không còn nhịp cầu vồng)</div>
-        <p class="demo-note">Khi tắt X-Ray, mục tiêu mặc đồ chiến thuật bình thường và bị tường che. Khi bật, toàn bộ silhouette được vẽ đè lên tường: thân tô màu <code>_XRayColor</code>, viền tô màu <code>_OutLineColor</code> (bảng 7 màu bên dưới), cộng nhịp cầu vồng nếu bật.</p>
-      </div>
+  <div class="card">
+    <h2>Cài trong 3 bước</h2>
+    <ol class="steps">
+      <li>Tải zip, giải nén.</li>
+      <li>Gộp <code>com.garena.ffvn</code> vào <code>Android/data/</code> (Merge, ghi đè).</li>
+      <li>Nếu dùng cả mod ảnh: cài định vị trước, mod ảnh sau.</li>
+    </ol>
+  </div>
 
-      <div class="card">
-        <div class="card-head"><h3>Gói mod gồm gì</h3><span class="sub">2 phiên bản · 2 file thay thế</span></div>
-        <div class="ver-bar" role="group" aria-label="Chọn phiên bản gói mod">
-          <span class="lbl">Phiên bản:</span>
-          <button type="button" class="ver-btn" data-ver="adr" aria-pressed="false">ADR 1.135.1</button>
-          <button type="button" class="ver-btn" data-ver="cc" aria-pressed="true">contentcache 1.131.3</button>
-        </div>
-        <div class="ver-pane" data-ver="cc">
-          <div class="tree"><span class="o">DinhVi7Mau_FFVN_Android_1.131.3.zip</span>
-├─ <span class="g">README_DinhVi7Mau_FFVN_Android_1.131.3.txt</span>   <span class="c"># hướng dẫn + cảnh báo + sha256</span>
-└─ <span class="c">com.garena.ffvn/files/contentcache/Optional/android/</span>
-   ├─ <span class="g">fileinfo</span>                 <span class="c"># 132.788 B (bản gốc, không sửa)</span>
-   └─ gameassetbundles/
-      └─ <span class="g">shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</span></div>
-          <dl class="kv">
-            <dt>Zip</dt><dd>575 KB (588.712 B) · SHA-256 <span class="hash">5b327db2…a33660c</span></dd>
-            <dt>Bundle</dt><dd>1.036.784 B · CRC32 <span class="hash">0c9356c6</span> · SHA-256 <span class="hash">73598aa4…c90b5d0</span></dd>
-            <dt>SerializedFile</dt><dd>v22 · 175 object · 2.148.900 B</dd>
-            <dt>Nén LZ4</dt><dd>17 block · 617.580 B + zero-pad tới 1.036.784 B</dd>
-            <dt>Fileinfo</dt><dd>132.788 B · CRC32 <span class="hash">7470296a</span> · SHA-256 <span class="hash">2b9f723f…b9de8b</span></dd>
-          </dl>
-          <ol class="steps">
-            <li><b>Sao lưu</b> <code>fileinfo</code> và bundle <code>shaders.aAAwq…~3D</code> gốc.</li>
-            <li>Giải nén, copy đè thư mục <code>com.garena.ffvn</code> vào <code>Android/data/</code>.</li>
-            <li>Đóng hẳn game rồi mở lại; nếu game tải lại bundle gốc, làm lại bước 2.</li>
-          </ol>
-          <a class="btn btn-accent" style="margin-top:12px" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải DinhVi7Mau_FFVN_Android_1.131.3.zip</a>
-        </div>
-        <div class="ver-pane" data-ver="adr" hidden>
-          <div class="tree"><span class="o">DinhVi7Mau_FFVN_ADR_1.135.1.zip</span>
-├─ <span class="g">README_DinhVi7Mau_FFVN_ADR_1.135.1.txt</span>   <span class="c"># hướng dẫn + cảnh báo + sha256</span>
-└─ <span class="c">com.garena.ffvn/files/contentcache/Optional/android/</span>
-   ├─ <span class="g">fileinfo</span>                 <span class="c"># 132.788 B (giữ như bản ADR)</span>
-   └─ gameassetbundles/
-      └─ <span class="g">shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</span></div>
-          <dl class="kv">
-            <dt>Zip</dt><dd>558 KB (571.239 B) · SHA-256 <span class="hash">9d0ce568…9639c4e</span></dd>
-            <dt>Bundle</dt><dd>1.036.784 B · SHA-256 <span class="hash">772e4016…3cb3a6</span></dd>
-            <dt>SerializedFile</dt><dd>v22 · 175 object · 2.099.472 B</dd>
-            <dt>Nén LZ4</dt><dd>17 block · 598.523 B + zero-pad tới 1.036.784 B</dd>
-            <dt>Fileinfo</dt><dd>132.788 B · SHA-256 <span class="hash">99aedb74…65414</span></dd>
-          </dl>
-          <ol class="steps">
-            <li><b>Sao lưu</b> <code>fileinfo</code> và bundle <code>shaders.aAAwq…~3D</code> gốc.</li>
-            <li>Giải nén, copy đè thư mục <code>com.garena.ffvn</code> vào <code>Android/data/</code>.</li>
-            <li>Đóng hẳn game rồi mở lại; nếu game tải lại bundle gốc, làm lại bước 2.</li>
-          </ol>
-          <a class="btn btn-accent" style="margin-top:12px" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải DinhVi7Mau_FFVN_ADR_1.135.1.zip</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="warn">
+    <div class="wico">!</div>
+    <div><b>CẢNH BÁO:</b> có thể vi phạm Điều khoản và bị khoá tài khoản. Không anti-ban. <b>CHƯA TEST TRONG GAME.</b> Sao lưu <code>contentcache/Optional/android</code> trước.</div>
+  </div>
 
-  <section class="sec" id="phien-ban">
-    <div class="sec-head">
-      <h2>Chọn đúng phiên bản</h2>
-      <p>Mỗi gói chỉ dùng đúng cho 1 phiên bản · không trộn lẫn</p>
-    </div>
-    <div class="grid3">
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico ok">✓</span>
-          <div><h3>Android 1.135.1 (OB56) — ADR</h3><div class="meta">DinhVi7Mau_FFVN_ADR_1.135.1.zip · 558 KB</div></div>
-        </div>
-        <div><span class="tag g">Từ FFVN ADR 7 màu.zip</span> <span class="tag b">SerializedFile v22</span></div>
-        <ul>
-          <li><b>Dùng khi:</b> game Android 1.135.1 (OB56); nguồn gốc là zip FFVN ADR 7 màu.</li>
-          <li><b>Thay đổi:</b> vá 47 bản sao XRay + 10 material; giữ 103 shader còn lại (kể cả 3 UI/Glass), 11 material khác và fileinfo ADR.</li>
-          <li><b>Mã kiểm tra:</b> bundle 1.036.784 B · SHA-256 <span class="hash">772e4016…3cb3a6</span>.</li>
-        </ul>
-        <div class="actions" style="margin-top:2px">
-          <a class="btn btn-primary" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải bản 1.135.1 (.zip)</a>
-          <a class="btn btn-ghost" href="mod_adr/build_dinhvi7mau.py">Mã nguồn build</a>
-        </div>
-      </div>
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico ok" style="background:rgba(56,207,255,.12);color:#a5ebff">✓</span>
-          <div><h3>Android 1.131.3 (contentcache) — 1313_ASTC</h3><div class="meta">DinhVi7Mau_FFVN_Android_1.131.3.zip · 575 KB</div></div>
-        </div>
-        <div><span class="tag b">Từ contentcache 1.131.3</span> <span class="tag v">XRay mượn từ bản 1.135.1</span></div>
-        <ul>
-          <li><b>Dùng khi:</b> game Android 1.131.3, cache <code>versioninfo</code> = <code>1313_ASTC</code> / <code>1215</code>.</li>
-          <li><b>Thay đổi:</b> thay 47 slot shader stock bằng 47 XRay 7 màu (đúng pathID), gán 10 material; giữ 106 shader stock, 11 material khác, 3 slot UI/Glass và fileinfo gốc.</li>
-          <li><b>Mã kiểm tra:</b> bundle 1.036.784 B · CRC32 <span class="hash">0c9356c6</span> · SHA-256 <span class="hash">73598aa4…c90b5d0</span>.</li>
-        </ul>
-        <div class="actions" style="margin-top:2px">
-          <a class="btn btn-cyan" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải bản 1.131.3 (.zip)</a>
-          <a class="btn btn-ghost" href="mod_cc/build_dinhvi7mau_cc.py">Mã nguồn build</a>
-        </div>
-      </div>
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico" style="background:rgba(196,107,255,.14);color:#d9b3ff">★</span>
-          <div><h3>Android 1.131.3 — gói đầy đủ (xanh đồ + súng)</h3><div class="meta">DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip · 298 MB</div></div>
-        </div>
-        <div><span class="tag v">Từ contentcache 1.131.3</span> <span class="tag b">134 vá + 12 giữ nguyên</span> <span class="tag g">2.400 material</span> <span class="tag g">chưa test trong game</span></div>
-        <ul>
-          <li><b>Dùng khi:</b> game Android 1.131.3 (<code>versioninfo</code> = <code>1313_ASTC</code> / <code>1215</code>), khi gói shader nhẹ chưa đủ “xanh đồ + súng”.</li>
-          <li><b>Thay đổi:</b> bundle shaders chính (42 XRay + 5 material; 5 slot dùng chung với tường keo giữ nguyên), <code>commonab_shader</code> (25/49 shader XRay), 62 bundle avatar + 72 bundle vũ khí (48 weapon + 24 legendweapon) · 2.400 material nông → XRay + 3 property màu.</li>
-          <li><b>Giữ nguyên:</b> <code>fileinfo</code> gốc; 12 bundle giữ nguyên (10 avatar + 2 weapon: file rỗng / không có material nông) vẫn nằm trong zip ở dạng gốc; mỗi bundle vá được zero-pad đúng kích thước gốc.</li>
-          <li><b>Mã kiểm tra:</b> zip 312.015.053 B · SHA-256 <span class="hash">385a4736…56cd4d</span>.</li>
-        </ul>
-        <div class="actions" style="margin-top:2px">
-          <a class="btn btn-rain" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải gói đầy đủ (.zip)</a>
-          <a class="btn btn-ghost" href="mod_heavy/build_heavy.py">Mã nguồn build</a>
-        </div>
-      </div>
-    </div>
-    <p class="demo-note" style="margin-top:10px">Không chắc game đang ở phiên bản nào? Trong <code>Android/data/com.garena.ffvn/files/contentcache/Optional/android/</code>, mở <code>versioninfo</code>: thấy <code>1313_ASTC</code> / <code>1215</code> thì dùng gói 1.131.3; nếu máy đang chạy bản 1.135.1 (OB56) thì dùng gói 1.135.1.</p>
-  </section>
-
-  <section class="sec" id="day-du">
-    <div class="sec-head">
-      <h2>Gói đầy đủ “xanh đồ + súng” gồm gì</h2>
-      <p>Dựng từ contentcache 1.131.3 · 149 file asset + README · 298 MB</p>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <div class="card-head"><h3>Cấu trúc zip</h3><span class="sub">zero-pad đúng kích thước gốc</span></div>
-        <div class="tree"><span class="o">DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</span>
-├─ <span class="g">README_…_Heavy_xanhdo_sung.txt</span>  <span class="c"># cảnh báo + cách cài</span>
-└─ <span class="c">com.garena.ffvn/files/contentcache/Optional/android/</span>
-   ├─ <span class="g">fileinfo</span>                       <span class="c"># 132.788 B · bản gốc, không sửa</span>
-   ├─ gameassetbundles/               <span class="c"># 125 file · 345,2 MiB</span>
-   │  ├─ <span class="g">shaders.aAAwq…~3D</span>           <span class="c"># 1.036.784 B · 47 XRay + 10 material</span>
-   │  ├─ <span class="g">optionalab_weapon_*…~3D</span>     <span class="c"># 104 bundle (103 vá + weapon_base)</span>
-   │  └─ <span class="g">optionalab_legendweapon_*…~3D</span><span class="c"> # 20 bundle vá</span>
-   └─ optionalavatarres/gameassetbundles/  <span class="c"># 62 file · 91,8 MiB</span>
-      ├─ <span class="g">optionalavatarres_commonab_shader.…~3D</span>  <span class="c"># 25/49 shader XRay</span>
-      └─ <span class="g">optionalab_avatar_*.…~3D</span>              <span class="c"># 62 bundle · 321 material nông</span></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Thông số gói</h3><span class="sub">149 file asset + README</span></div>
-        <dl class="kv">
-          <dt>Zip</dt><dd>312.015.053 B (298 MB) · SHA-256 <span class="hash">385a4736…56cd4d</span></dd>
-          <dt>Nội dung</dt><dd>149 file: 50 bundle weapon + 24 bundle legendweapon + 72 bundle avatar + shaders chính + commonab_shader + fileinfo (+ README = 150 entry)</dd>
-          <dt>Bundle trong zip</dt><dd>146 (134 vá + 12 giữ nguyên) · 72 avatar · 50 weapon · 24 legendweapon</dd>
-          <dt>Material vá</dt><dd>2.400 nông (302 avatar · 1.934 weapon · 164 legendweapon)</dd>
-          <dt>Shader XRay</dt><dd>47 trong shaders chính + 25 trong commonab_shader</dd>
-          <dt>Kích thước</dt><dd>mọi file asset = đúng kích thước gốc (zero-pad)</dd>
-          <dt>Giữ nguyên</dt><dd>12 bundle (10 avatar · 2 weapon) — file rỗng / không có material nông</dd>
-        </dl>
-        <p class="demo-note" style="margin-top:10px">Đây là bản dựng lại từ contentcache 1.131.3, <b>không phải</b> nội dung zip DVI (zip DVI bị khóa mật khẩu). Bản dịu mắt v3 này <b>chưa test trong game</b>; chỉ mới kiểm chứng cấu trúc bundle. Dùng có thể vi phạm ToS và bị ban.</p>
-        <div class="actions" style="margin-top:10px">
-          <a class="btn btn-rain" href="mods.html#file-mod" title="File zip chưa host trên web — xem danh sách" download>⬇ Tải gói đầy đủ</a>
-          <a class="btn btn-ghost" href="mod_heavy/build_heavy.py">Mã nguồn build</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="bang-mau">
-    <div class="sec-head">
-      <h2>Bảng 7 màu · 10 material</h2>
-      <p>_XRayColor thân · _OutLineColor viền tương phản · _OutLineWidth = 1.2</p>
-    </div>
-    <div class="card">
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>#</th><th>Material (serialized idx)</th><th>Thân (_XRayColor)</th><th>Viền (_OutLineColor)</th><th>_OutLineWidth</th></tr></thead>
-          <tbody id="matRows"></tbody>
-        </table>
-      </div>
-      <p class="demo-note">10 material này trùng index/tên ở cả 2 phiên bản. Trong bundle 1.135.1 tham chiếu, chúng trỏ tới các bản sao VietMagic của <code>BRMobile/Special/XRay</code> nhưng không ghi đè màu; bản gốc hard-code vàng (1,1,0) / lam (0,1,1). Ở bundle 1.131.3 gốc, 10 material trỏ tới 4 slot shader stock (obj 76, 81, 119, 127); gói 1.131.3 thay 4 slot đó bằng XRay 7 màu rồi gán 3 property cho 10 material. Cả 2 gói đều vá fragment để dùng thật <code>_XRayColor</code> / <code>_OutLineColor</code> rồi thêm 3 property vào từng material.</p>
-      <p class="demo-note">Gói đầy đủ 1.131.3 áp dụng cùng bảng 7 màu cho <b>2.400 material nông</b> trong 134 bundle vá, theo thứ tự gặp material k: thân = <code>PALETTE[k % 7]</code>, viền = <code>PALETTE[(k + 3) % 7]</code>, <code>_OutLineWidth = 1.2</code>. Nhờ vậy mỗi món đồ/súng có cặp màu thân–viền tương phản, và toàn bộ bộ đồ + súng phủ đủ 7 màu.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="zip">
-    <div class="sec-head">
-      <h2>Nguồn tham chiếu &amp; phiên bản</h2>
-      <p>Đối chiếu dữ liệu gốc trong Download/Zalo</p>
-    </div>
-    <div class="grid3">
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico ok">✓</span>
-          <div><h3>FFVN ADR 7 màu.zip</h3><div class="meta">Android (ADR) 1.135.1 · không mật khẩu · 707.527 B</div></div>
-        </div>
-        <div><span class="tag g">Gốc gói 1.135.1 + nguồn XRay</span> <span class="tag b">SerializedFile v22</span></div>
-        <p>Bên trong: <code>fileinfo</code> (132.788 B), <code>fileinfo.bak</code> (129.056 B), bundle <code>shaders.aAAwq…~3D</code> (1.036.784 B, CRC32 <code>cb9cc568</code>). Đây là mod X-Ray “7 màu” nhưng thực tế hard-code màu trong GLSL và lặp lại 47 bản sao XRay giống hệt nhau + 3 bản sao <code>UI/Glass</code>; 10 material trỏ tới XRay.</p>
-        <ul>
-          <li>47 × <code>BRMobile/Special/XRay</code> (VietMagic, 2 pass: outline + X-Ray, có biến thể <code>_CLIPPING_ON</code>)</li>
-          <li>3 × <code>UI/Glass</code> (VietMagic, <code>_DimColor</code>) + 1 bản gốc</li>
-          <li>102 shader gốc khác giữ nguyên; 1 <code>AssetBundle</code> object</li>
-        </ul>
-      </div>
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico ok" style="background:rgba(56,207,255,.12);color:#a5ebff">✓</span>
-          <div><h3>contentcache (Optional/android)</h3><div class="meta">Android 1.131.3 · cache gốc · 1.505 file · 3,8 GB</div></div>
-        </div>
-        <div><span class="tag b">Gốc gói 1.131.3</span> <span class="tag">Không có XRay</span> <span class="tag v">175 pathID trùng 1.135.1</span></div>
-        <p>Cache gốc FFVN Android 1.131.3: <code>versioninfo</code> = <code>1313_ASTC</code> / <code>1215</code>; 1.165 entry trong <code>gameassetbundles</code>, <code>fileinfo</code> 132.788 B (CRC32 <code>7470296a</code>). Bundle <code>shaders.aAAwq…~3D</code> 1.036.784 B, CRC32 <code>02c53c9b</code>, SHA-1 khớp tên file; 153 shader tên rỗng, <b>0 shader XRay/VietMagic</b>.</p>
-        <ul>
-          <li>175 object (153 Shader + 21 Material + 1 AssetBundle), <b>cùng thứ tự pathID</b> với bundle 1.135.1 → gắn XRay vào đúng 47 slot.</li>
-          <li>Có đủ 3,9 GB tài nguyên: 76 bundle avatar + <code>commonab_shader</code> + 1.443 bundle khác; không có <code>Tdz1~Mod~3D</code> và không chứa file DVI.</li>
-        </ul>
-      </div>
-      <div class="card zip-card">
-        <div class="zip-top">
-          <span class="zip-ico lock">🔒</span>
-          <div><h3>dvi-ffvn-ob56 xanh đồ+súg.zip</h3><div class="meta">Nhãn iOS 1.135.6 · đường dẫn trong kiểu Android · ZipCrypto · 129.219.098 B</div></div>
-        </div>
-        <div><span class="tag o">Không đọc được nội dung</span> <span class="tag">106 entry · 90 file mã hóa</span> <span class="tag">bản (1) giống hệt</span></div>
-        <p>Chỉ đọc được tên/kích thước/CRC entry. Có <code>shaders.Tdz1~Mod~3D</code> (4.223.177 B), <code>shaders.aAAwq…~3D</code> (1.036.784 B), <code>fileinfo</code> (129.057 B), <code>optionalavatarres/fileinfo</code>, <code>versioninfo</code> và 83 bundle <code>optionalab_avatar_*~3D</code> (~129 MB). Vì bị khóa nên <b>không thể xác minh hay trích GLSL</b>, và không đưa gì từ zip DVI vào cả 3 gói ở trên. Gói đầy đủ “xanh đồ + súng” là bản dựng lại từ contentcache 1.131.3, không phải nội dung DVI.</p>
-        <ul>
-          <li>Đường dẫn bên trong theo layout Android (<code>Android/data/…</code>) dù nhãn ghi iOS 1.135.6.</li>
-          <li>Đã thử ~6,1 tỷ lượt mật khẩu (từ điển + biến thể): không khớp.</li>
-          <li>Muốn dựng bản đầy đủ từ DVI cần zip không mật khẩu hoặc mật khẩu giải nén.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="kiem-chung">
-    <div class="sec-head">
-      <h2>Sửa gì &amp; đã kiểm chứng gì</h2>
-      <p>Chọn phiên bản để xem so với bundle gốc tương ứng</p>
-    </div>
-    <div class="ver-bar" role="group" aria-label="Chọn gói để xem kiểm chứng">
-      <span class="lbl">Gói:</span>
-      <button type="button" class="ver-btn" data-ver="adr" aria-pressed="false">ADR 1.135.1</button>
-      <button type="button" class="ver-btn" data-ver="cc" aria-pressed="true">contentcache 1.131.3</button>
-      <button type="button" class="ver-btn" data-ver="heavy" aria-pressed="false">đầy đủ 1.131.3</button>
-    </div>
-
-    <div class="ver-pane" data-ver="cc">
-      <div class="grid2b">
-        <div class="card">
-          <div class="card-head"><h3>Thay đổi so với bundle gốc 1.131.3</h3><span class="sub">57 / 175 object</span></div>
-          <ul class="checks">
-            <li><b>47 slot shader stock → XRay 7 màu:</b> thay đúng 47 vị trí/pathID (DefaultAvatar, Cloth, Skin, Hair, Outline, ToonOutline…) bằng object <code>BRMobile/Special/XRay</code> (VietMagic) đã vá từ gói 1.135.1.<small>Mỗi shader: 2 pass (outline + X-Ray), 4 biến thể GLSL (có/không _CLIPPING_ON); 41 bản _OutLineWidth mặc định 3.0, 6 bản (slot 55, 64, 74, 121, 151, 170) mặc định 0.5.</small></li>
-            <li><b>10 material (idx 17, 43, 44, 52, 53, 78, 104, 105, 138, 157):</b> gán <code>_XRayColor</code>, <code>_OutLineColor</code>, <code>_OutLineWidth = 1.2</code> theo bảng 7 màu.<small>Trong bundle 1.131.3 gốc, 10 material này trỏ tới 4 slot 76, 81, 119, 127 — nay là XRay.</small></li>
-            <li class="warnli"><b>Giới hạn của gói shader-only:</b> các material nông (trang phục/tóc/da) trong các bundle avatar stock (76 bundle) tham chiếu <code>optionalavatarres_commonab_shader</code> (CAB-88002acb…), không phải bundle shaders chính. Gói này chỉ đổi các slot nằm trong bundle chính; muốn phủ màu lên đồ nhân vật + vũ khí phải dùng gói đầy đủ (vá thêm commonab_shader và 48 bundle avatar/vũ khí).</li>
-            <li><b>Không đổi:</b> 106 shader còn lại, 3 slot UI/Glass (71, 93, 100), 11 material khác, <code>AssetBundle</code>, <code>fileinfo</code> gốc.<small>Không chép 3 bản sao UI/Glass của bản 1.135.1 vì không thuộc hiệu ứng định vị.</small></li>
-            <li><b>Bundle:</b> dựng lại SerializedFile v22 (2.148.900 B), nén LZ4 HC 17 block (617.580 B), zero-pad đúng 1.036.784 B; 175/175 pathID giữ nguyên thứ tự.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Kết quả kiểm chứng tự động</h3><span class="sub">build_dinhvi7mau_cc.py</span></div>
-          <ul class="checks">
-            <li><b>175/175 object parse sạch</b> (153 Shader + 21 Material + 1 AssetBundle); 153/153 shader giải mã đủ body.<small>Kiểm tra lại từ zip đã unzip, độc lập với lúc build.</small></li>
-            <li><b>47/47 XRay 7 màu · 106 shader stock nguyên vẹn</b>; 21/21 material round-trip byte; 11 material stock không đổi.</li>
-            <li><b>188 body GLSL đã vá</b> (47 × 4) = 4 kiểu khác nhau (outline/X-Ray × thường/_CLIPPING_ON), cả 4 đều qua <code>glslangValidator -S frag</code>.</li>
-            <li><b>Chỉ 57 object khác bundle gốc</b> (47 shader XRay + 10 material); 118 object còn lại giống byte-for-byte; 47 object XRay giống hệt gói 1.135.1.</li>
-            <li><b>fileinfo giữ nguyên bản gốc contentcache</b> (SHA-256 <span class="hash">2b9f723f…b9de8b</span>, CRC32 <span class="hash">7470296a</span>); dòng shaders vẫn size 1036784; <code>unzip -t</code> OK.</li>
-            <li class="warnli"><b>Chưa thử trong game thật</b> — không có thiết bị/FFVN 1.131.3 trong môi trường này. Nếu game kiểm tra toàn vẹn ngoài kích thước/hash đã biết, mod có thể không có tác dụng hoặc gây lỗi.</li>
-          </ul>
-          <div class="formula">zip  sha256  5b327db200f5009fae82e6f5017f7e8a1a943ba84eade154ea1745d08a33660c<br>bundle sha256 73598aa44fee8ca38b9ec6aaf7971400ff8c082a66c1f905ac2bb7fb0c90b5d0 · crc32 0c9356c6<br>fileinfo sha256 2b9f723f37a3c8ed6a60f95a6b7ce40e8717f9e905b849396d4aa23735b9de8b · crc32 7470296a</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ver-pane" data-ver="adr" hidden>
-      <div class="grid2b">
-        <div class="card">
-          <div class="card-head"><h3>Thay đổi so với bản tham chiếu 1.135.1</h3><span class="sub">57 / 175 object</span></div>
-          <ul class="checks">
-            <li><b>Fragment pass outline (47 × 2 biến thể):</b> <code>vec3 col = vec3(1.0,1.0,0.0)</code> → <code>_OutLineColor.rgb * 1.15</code>; 2 dòng highlight nhân theo <code>_OutLineColor.rgb</code>.<small>Giữ nguyên phần vertex (phóng viền theo _OutLineWidth, đẩy z theo khoảng cách camera).</small></li>
-            <li><b>Fragment pass X-Ray (47 × 2 biến thể):</b> <code>base = _XRayColor.rgb</code>, bỏ nhịp cầu vồng: <code>col = base·0.55 + glow·0.12 + spec·0.30</code> (bản dịu mắt v3, alpha 0.40, outline 1.2).<small>Giữ fresnel/spec highlight, nhân theo base để không bị bạc màu.</small></li>
-            <li><b>10 material:</b> thêm/ghi đè <code>_XRayColor</code>, <code>_OutLineColor</code> (float32), <code>_OutLineWidth = 1.2</code>.</li>
-            <li><b>Không đổi:</b> 103 shader còn lại, 3 bản sao <code>UI/Glass</code>, 11 material khác, <code>AssetBundle</code>, <code>fileinfo</code>.</li>
-            <li><b>Bundle:</b> dựng lại SerializedFile v22 (bảng object + fileSize), nén LZ4 HC 17 block, zero-pad đúng 1.036.784 B.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Kết quả kiểm chứng tự động</h3><span class="sub">build_dinhvi7mau.py</span></div>
-          <ul class="checks">
-            <li><b>175/175 object parse sạch</b> (153 Shader + 21 Material + 1 AssetBundle), 153/153 shader giải mã đủ body.<small>Kiểm tra lại từ zip đã unzip, độc lập với lúc build.</small></li>
-            <li><b>21/21 material round-trip khớp từng byte</b> trước khi sửa; sau khi sửa parse lại đúng <code>_XRayColor</code> / <code>_OutLineColor</code> / <code>_OutLineWidth</code>.</li>
-            <li><b>188 body GLSL đã vá</b> (47 × 4) = 4 kiểu khác nhau (outline/X-Ray × thường/_CLIPPING_ON), cả 4 đều qua <code>glslangValidator -S frag</code>.</li>
-            <li><b>Chỉ 57 object khác bản gốc</b> (47 shader XRay + 10 material); mọi object khác giống byte-for-byte.</li>
-            <li><b>fileinfo giữ nguyên</b>, dòng shaders vẫn là <code>shaders,aAAwqINVg4UjewnSTrS0QWMxEE8=,1036784,3,aQksmQ…,890736,True,1,False,0</code>; bundle đúng 1.036.784 B; <code>unzip -t</code> OK.</li>
-            <li class="warnli"><b>Chưa thử trong game thật</b> — không có thiết bị/FFVN 1.135.1 trong môi trường này. Nếu game kiểm tra toàn vẹn ngoài kích thước/hash đã biết, mod có thể không có tác dụng hoặc gây lỗi.</li>
-          </ul>
-          <div class="formula">zip  sha256  9d0ce568155b77486528890643c8390acf74e2d37cc3d7de8b6e922cb9639c4e<br>bundle sha256 772e4016cd478b87407841ef30a04de51af088815ec5d90f2c0403df913cb3a6<br>fileinfo sha256 99aedb74eecfbff248cbef761a32c9597a572610f3293d7982518c5775665414</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ver-pane" data-ver="heavy" hidden>
-      <div class="grid2b">
-        <div class="card">
-          <div class="card-head"><h3>Gói đầy đủ đã sửa gì</h3><span class="sub">134 bundle vá</span></div>
-          <ul class="checks">
-            <li><b>Bundle shaders chính:</b> dùng nguyên bản đã vá của gói shader-only 1.131.3 (47 slot XRay + 10 material, zero-pad đúng 1.036.784 B).</li>
-            <li><b>optionalavatarres_commonab_shader:</b> 25/49 shader object được thay bằng XRay 7.448 B — 14 slot trùng pathID với bundle chính + 11 shader “đồ” dùng chung (Diffuse, Bumped Specular, CutOffTwoSidesColor, Fur…); 24 shader VFX/particle/UI + 4 material còn lại giữ nguyên; bundle dựng lại đúng 240.506 B như gốc.</li>
-            <li><b>62 bundle avatar:</b> 321 material nông → XRay + 3 property màu; VFX/particle/scroll/glow bỏ qua.</li>
-            <li><b>130 bundle vũ khí (106 weapon + 24 legendweapon):</b> 3.253 material nông → XRay + 3 property màu.</li>
-            <li><b>Tổng 2.400 material nông:</b> 577 material được đổi shader sang slot XRay, 1.823 material vốn đã trỏ slot XRay chỉ thêm 3 property; material dùng shader SELF (nằm trong chính bundle) được <b>giữ nguyên</b>, không thay shader bên trong bundle. Thân = <code>PALETTE[k % 7]</code>, viền = <code>PALETTE[(k + 3) % 7]</code>, <code>_OutLineWidth = 1.2</code>, alpha 0.40.</li>
-            <li><b>Mỗi bundle vá:</b> dựng lại SerializedFile, nén LZ4 HC, zero-pad về đúng kích thước gốc → tên file và <code>fileinfo</code> gốc vẫn dùng được; <code>fileinfo</code> trong zip là bản gốc, không sửa.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Kết quả kiểm chứng tự động</h3><span class="sub">build_heavy.py</span></div>
-          <ul class="checks">
-            <li><b>134/134 bundle vá (+ 12 bundle giữ nguyên): nạp lại + parse lại thành công</b>, số object và thứ tự pathID giữ nguyên; object không vá giống byte-for-byte; material vá parse lại đúng shader XRay + <code>_XRayColor</code> / <code>_OutLineColor</code> / <code>_OutLineWidth = 1.2</code>.</li>
-            <li><b>Kích thước:</b> 149/149 file asset trong zip đúng bằng kích thước file gốc tương ứng (zero-pad); 149/149 file khớp từng byte với cây build; <code>unzip -t</code> OK.</li>
-            <li><b>commonab_shader:</b> 25 shader XRay 7.448 B, 24 shader VFX/particle/UI + 4 material còn lại nguyên vẹn; 240.506 B đúng gốc.</li>
-            <li><b>Không đụng:</b> 12 bundle giữ nguyên (10 avatar + 2 weapon, gồm <code>optionalab_weapon_base</code>) + material SELF + VFX/particle/scroll/glow + 58 bundle bom keo (không nằm trong zip).</li>
-            <li class="warnli"><b>Chưa test trong game</b> — bản dịu mắt v3 (alpha 0.40, outline 1.2, bỏ nhịp cầu vồng) mới chỉ kiểm chứng ở mức cấu trúc bundle/GLSL; môi trường dựng gói không có thiết bị chạy FFVN. Dùng mod có thể vi phạm ToS và bị ban, không có anti-ban.</li>
-          </ul>
-          <div class="formula">zip  sha256  385a4736323c6bcc3f35f22b63fe3ce124124ca5e5e68c33ec4bd3fd9056cd4d<br>zip  size    312015053 B (298 MB)<br>main bundle  sha256 53393e5d8055349585a1aaaf0c89e073795181454f0ef4e91d474668bcc6da5a<br>commonab     sha256 d73d880d5708de89a61bf1431c5439800f62abf5f092f9ff63f0afba7d72f2b8<br>fileinfo     sha256 6b07ceb0cf949cb5dca905bf23835631d9d574bbfb7ed0726b569e9e7b716596</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="cai-dat">
-    <div class="sec-head">
-      <h2>Cài đặt &amp; khôi phục</h2>
-      <p>Android · chọn đúng gói theo phiên bản (1.135.1 hoặc 1.131.3)</p>
-    </div>
-    <div class="card">
-      <ol class="steps">
-        <li><b>Mở trình quản lý file</b> (ZArchiver, MT Manager…) vào <code>Android/data/com.garena.ffvn/files/contentcache/Optional/android/</code>. Nếu không thấy thư mục <code>Android/data</code>, dùng trình quản lý file có quyền truy cập thư mục dữ liệu ứng dụng.</li>
-        <li><b>Sao lưu file gốc:</b> copy <code>fileinfo</code> và <code>gameassetbundles/shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</code> ra thư mục khác (đặt tên <code>fileinfo.goc</code>, <code>shaders.goc</code>). Nếu định dùng <b>gói đầy đủ</b>, sao lưu cả thư mục <code>contentcache/Optional/android</code> (hoặc tối thiểu 208 file + <code>optionalavatarres_commonab_shader</code> sẽ bị ghi đè).</li>
-        <li><b>Giải nén đúng gói theo phiên bản:</b> game <b>1.135.1</b> dùng <code>DinhVi7Mau_FFVN_ADR_1.135.1.zip</code>; game <b>1.131.3</b> dùng <code>DinhVi7Mau_FFVN_Android_1.131.3.zip</code> (shader) hoặc <code>DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</code> (đầy đủ). Copy thư mục <code>com.garena.ffvn</code> trong zip đè vào <code>Android/data/</code> (chọn gộp + ghi đè), hoặc copy tay từng file vào đúng đường dẫn cũ.<small>Không trộn gói 1.135.1 với 1.131.3. Với 2 gói 1.131.3, <code>fileinfo</code> là bản gốc contentcache (không sửa) — phần thay đổi nằm ở các bundle. Gói đầy đủ thay 149 file (74 bundle vũ khí + 72 avatar + shaders chính + commonab_shader + fileinfo); chỉ copy <code>fileinfo</code> nếu máy đúng bản 1.131.3.</small></li>
-        <li><b>Đóng hẳn game</b> (vuốt khỏi đa nhiệm) rồi mở lại, vào trận/đấu trường để xem hiệu ứng. Nếu game tải lại bundle gốc (do kiểm tra phiên bản), copy đè lại các file đã thay.</li>
-      </ol>
-      <p class="demo-note"><b>Khôi phục:</b> với 2 gói shader, xóa file đã copy đè, đổi tên file sao lưu về lại <code>fileinfo</code> và <code>shaders.aAAwqINVg4UjewnSTrS0QWMxEE8~3D</code>. Với gói đầy đủ, chép lại thư mục <code>contentcache/Optional/android</code> từ bản backup. Đường dẫn đầy đủ trên máy này: <code>/storage/emulated/0/Android/data/com.garena.ffvn/files/contentcache/Optional/android/</code>.</p>
-    </div>
-  </section>
-
+  <div class="foot">
+    <span>◆ HLK mod (hoanglam)</span>
+    <a href="mods.html">Kho mod</a>
+    <a href="gloo_anh_that.html">Bom keo ảnh thật</a>
+    <a href="index.html">Tool Shader</a>
+  </div>
 </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p><b>FFVN Định Vị 7 Màu — HLK mod (hoanglam) — Android 1.135.1 (ADR) &amp; 1.131.3 (contentcache + gói đầy đủ)</b> · Chỉ dành cho học tập/nghiên cứu shader. Không phải sản phẩm chính thức của Garena; dùng mod có thể vi phạm ToS và bị khóa tài khoản.</p>
-    <p class="paths">Gói 1.135.1: /storage/emulated/0/Download/Zalo/DinhVi7Mau_FFVN_ADR_1.135.1.zip · Build: Shaderffvn/tool/mod_adr/build_dinhvi7mau.py<br>Gói 1.131.3: /storage/emulated/0/Download/Zalo/DinhVi7Mau_FFVN_Android_1.131.3.zip · Build: Shaderffvn/tool/mod_cc/build_dinhvi7mau_cc.py<br>Gói đầy đủ 1.131.3: /storage/emulated/0/Download/Zalo/DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip · Build: Shaderffvn/tool/mod_heavy/build_heavy.py<br>Công cụ: <a href="index.html">FFVN Shader Maker</a></p>
-  </div>
-</footer>
-
-<script>
-(function(){
-  'use strict';
-  var PALETTE = [
-    {name:'Đỏ',   rgb:[1.00,0.12,0.12]},
-    {name:'Cam',  rgb:[1.00,0.48,0.04]},
-    {name:'Vàng', rgb:[1.00,0.90,0.10]},
-    {name:'Lục',  rgb:[0.12,1.00,0.28]},
-    {name:'Lam',  rgb:[0.10,0.72,1.00]},
-    {name:'Chàm', rgb:[0.38,0.42,1.00]},
-    {name:'Tím',  rgb:[0.76,0.28,1.00]}
-  ];
-  var MATS = [
-    {i:17, n:'BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEFRESNEL&USEMATCAP', b:0, o:3, w:2.5},
-    {i:43, n:'BRMobile_Avatar_Cloth_VFXCommon_3P-', b:1, o:4, w:2.5},
-    {i:44, n:'BRMobile_Avatar_Cloth_VFXCommon_3P-USEDETAIL&USEMATCAP', b:2, o:5, w:2.5},
-    {i:52, n:'BRMobile_Avatar_ClothSpecial-_CLIP_ENABLE_ON', b:3, o:6, w:2.5},
-    {i:53, n:'BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEMATCAP', b:4, o:0, w:2.5},
-    {i:78, n:'BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL', b:5, o:1, w:2.5},
-    {i:104,n:'BRMobile_Avatar_ClothScreenSpace3P-_TRUEMATCAP_ON', b:6, o:2, w:2.5},
-    {i:105,n:'BRMobile_Avatar_Cloth_VFXCommon_3P-USEDETAIL', b:0, o:3, w:2.5},
-    {i:138,n:'BRMobile_Avatar_Cloth_VFXCommon-USEDETAIL&USEFRESNEL', b:1, o:4, w:2.5},
-    {i:157,n:'BRMobile_Avatar_Cloth_VFXCommon-USEFRESNEL', b:2, o:5, w:2.5}
-  ];
-
-  // ---- version switchers, scoped per card/section ----
-  var VER_KEY = 'ffvn_dv_ver';
-  var savedVer = null;
-  try { savedVer = localStorage.getItem(VER_KEY); } catch(e){}
-  Array.prototype.slice.call(document.querySelectorAll('.ver-bar')).forEach(function(bar){
-    var scope = bar.closest('.card') || bar.closest('section') || document;
-    var btns = Array.prototype.slice.call(bar.querySelectorAll('.ver-btn'));
-    var panes = Array.prototype.slice.call(scope.querySelectorAll('.ver-pane'));
-    function setVer(v, save){
-      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ver') === v ? 'true' : 'false'); });
-      panes.forEach(function(p){ p.hidden = p.getAttribute('data-ver') !== v; });
-      if (save) { try { localStorage.setItem(VER_KEY, v); } catch(e){} }
-    }
-    btns.forEach(function(b){
-      b.addEventListener('click', function(){ setVer(b.getAttribute('data-ver'), true); });
-    });
-    var initVer = 'cc';
-    if (savedVer && btns.some(function(b){ return b.getAttribute('data-ver') === savedVer; })) initVer = savedVer;
-    setVer(initVer, false);
-  });
-
-  // ---- build palette table ----
-  function rgbCss(a, mul){ mul = mul == null ? 1 : mul; return 'rgb(' + a.map(function(v){ return Math.round(Math.max(0,Math.min(1, v*mul))*255); }).join(',') + ')'; }
-  function rgbText(a){ return '(' + a.map(function(v){ return v.toFixed(2); }).join(', ') + ')'; }
-  var tbody = document.getElementById('matRows');
-  MATS.forEach(function(m){
-    var tr = document.createElement('tr');
-    var pb = PALETTE[m.b], po = PALETTE[m.o];
-    tr.innerHTML = '<td class="idx">' + m.i + '</td>' +
-      '<td class="mname">' + m.n + '</td>' +
-      '<td><span class="sw"><i style="background:' + rgbCss(pb.rgb) + ';box-shadow:0 0 10px ' + rgbCss(pb.rgb, .7) + '"></i>' + pb.name + '</span> <span class="rgb">' + rgbText(pb.rgb) + '</span></td>' +
-      '<td><span class="sw"><i style="background:' + rgbCss(po.rgb) + ';box-shadow:0 0 10px ' + rgbCss(po.rgb, .7) + '"></i>' + po.name + '</span> <span class="rgb">' + rgbText(po.rgb) + '</span></td>' +
-      '<td class="idx">' + m.w.toFixed(1) + '</td>';
-    tbody.appendChild(tr);
-  });
-  var legend = document.getElementById('legend');
-  PALETTE.forEach(function(p){
-    var s = document.createElement('span'); s.className = 'lg';
-    s.innerHTML = '<i style="background:' + rgbCss(p.rgb) + ';color:' + rgbCss(p.rgb) + '"></i>' + p.name;
-    legend.appendChild(s);
-  });
-
-  // ---- canvas demo ----
-  var cv = document.getElementById('demoCanvas');
-  var ctx = cv.getContext('2d');
-  var W = 960, H = 540;
-  var optXray = document.getElementById('optXray');
-  var optRb = document.getElementById('optRb');
-  var optMove = document.getElementById('optMove');
-  var stateEl = document.getElementById('demoState');
-  var tagX = document.getElementById('tagXray'), tagR = document.getElementById('tagRb');
-
-  // Nhân vật nữ cách điệu (lấy cảm hứng bảng màu từ ảnh: tóc đen, áo đen, môi hồng)
-  var FIG = [
-    {kind:'hair',  b:6, o:2, pts:[[-27,-212],[27,-212],[33,-184],[30,-136],[20,-92],[6,-82],[-6,-92],[-19,-136],[-31,-184]]},
-    {kind:'legL',  b:6, o:2, pts:[[-24,-66],[-5,-66],[-8,0],[-24,0]]},
-    {kind:'legR',  b:0, o:3, pts:[[4,-66],[23,-66],[25,0],[9,0]]},
-    {kind:'shoeL', b:2, o:5, pts:[[-27,-8],[-5,-8],[-5,5],[-29,5]]},
-    {kind:'shoeR', b:2, o:5, pts:[[7,-8],[27,-8],[29,5],[5,5]]},
-    {kind:'skirt', b:4, o:0, pts:[[-27,-86],[27,-86],[32,-52],[-32,-52]]},
-    {kind:'torso', b:1, o:4, pts:[[-24,-172],[24,-172],[27,-86],[-27,-86]]},
-    {kind:'armL',  b:3, o:6, pts:[[-23,-168],[-33,-161],[-40,-112],[-31,-103],[-23,-117]]},
-    {kind:'armR',  b:4, o:0, pts:[[23,-168],[33,-161],[40,-115],[33,-105],[25,-118]]},
-    {kind:'neck',  b:2, o:5, pts:[[-8,-185],[8,-185],[8,-168],[-8,-168]]},
-    {kind:'head',  b:2, o:5, pts:[[-17,-214],[17,-214],[19,-184],[-19,-184]]},
-    {kind:'bangs', b:6, o:2, pts:[[-18,-216],[18,-216],[20,-200],[10,-206],[-2,-198],[-12,-207],[-19,-200]]},
-    {kind:'gun',   b:2, o:5, pts:[[18,-132],[96,-119],[96,-105],[18,-119]]}
-  ];
-  var FCOL = { hair:'#141014', bangs:'#0e0b10', legL:'#232a3a', legR:'#232a3a', shoeL:'#0a0c10', shoeR:'#0a0c10',
-               skirt:'#171a24', torso:'#101014', armL:'#f0c3b3', armR:'#f0c3b3', neck:'#f0c3b3', head:'#f5cbbd', gun:'#2c3436' };
-  var comp = [0, 2.0943951, 4.1887902];
-
-  function pulse(base, t, rainbow){
-    var o = [0,0,0];
-    var ph = base[0] + 2*base[1] + 3*base[2];
-    for (var k=0;k<3;k++){
-      var rb = 0.5 + 0.5*Math.cos(t*2.0943951 + comp[k] + ph);
-      var m = rainbow ? (base[k]*0.78 + rb*0.52)*1.18 : base[k];
-      o[k] = Math.max(0, Math.min(1, rainbow ? m : base[k]*1.05));
-    }
-    return o;
-  }
-  function css(a, alpha){
-    return 'rgba(' + Math.round(a[0]*255) + ',' + Math.round(a[1]*255) + ',' + Math.round(a[2]*255) + ',' + (alpha == null ? 1 : alpha) + ')';
-  }
-  function drawTarget(cx, feetY, t, xrayOn, rainbowOn, scale){
-    var S = scale || 1;
-    if (xrayOn){
-      var g = ctx.createRadialGradient(cx, feetY, 4, cx, feetY, 150*S);
-      g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, feetY, 150*S, 34*S, 0, 0, Math.PI*2); ctx.fill();
-    }
-    for (var i=0;i<FIG.length;i++){
-      var p = FIG[i];
-      ctx.beginPath();
-      for (var j=0;j<p.pts.length;j++){
-        var X = cx + p.pts[j][0]*S, Y = feetY + p.pts[j][1]*S;
-        if (j===0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
-      }
-      ctx.closePath();
-      if (!xrayOn){
-        ctx.fillStyle = FCOL[p.kind] || '#556';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(10,14,18,.45)'; ctx.lineWidth = 1.1; ctx.stroke();
-      } else {
-        var base = PALETTE[p.b].rgb, outl = PALETTE[p.o].rgb;
-        var col = pulse(base, t, rainbowOn);
-        ctx.fillStyle = css(col, 0.90); ctx.fill();
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = css(pulse(outl, t + 1.3, rainbowOn), 0.96);
-        ctx.lineWidth = 4.6 * S; ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.0 * S; ctx.stroke();
-      }
-    }
-    // mặt: mắt + môi hồng; khi XRay thì dải visor tối + môi theo bảng màu
-    if (!xrayOn){
-      ctx.fillStyle = '#3a2a2a';
-      ctx.fillRect(cx - 9*S, feetY - 203*S, 4*S, 3*S);
-      ctx.fillRect(cx + 5*S, feetY - 203*S, 4*S, 3*S);
-      ctx.fillStyle = '#e0507a';
-      ctx.beginPath(); ctx.ellipse(cx, feetY - 192*S, 4.5*S, 2.1*S, 0, 0, Math.PI*2); ctx.fill();
-    } else {
-      ctx.fillStyle = 'rgba(6,10,18,.5)';
-      ctx.fillRect(cx - 13*S, feetY - 204*S, 26*S, 5*S);
-      ctx.fillStyle = css(pulse(PALETTE[0].rgb, t + .6, rainbowOn), 1);
-      ctx.beginPath(); ctx.ellipse(cx, feetY - 192*S, 4.5*S, 2.1*S, 0, 0, Math.PI*2); ctx.fill();
-    }
-  }
-  function drawScene(t){
-    var xrayOn = optXray.checked, rb = false; // ban diu mat: khong con nhp 7 mau
-    var moving = optMove.checked;
-    var tx = moving ? 480 + 300*Math.sin(t*0.45) : 590;   // world x of target behind wall
-    // sky
-    var sky = ctx.createLinearGradient(0,0,0,H);
-    sky.addColorStop(0,'#0a1322'); sky.addColorStop(.55,'#0c1828'); sky.addColorStop(1,'#070c14');
-    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
-    // stars / particles
-    for (var i=0;i<46;i++){
-      var sx = (i*197 + 53) % W, sy = (i*89 + 31) % 250;
-      ctx.fillStyle = 'rgba(160,200,255,' + (0.08 + (i%5)*0.035) + ')';
-      ctx.fillRect(sx, sy, 2, 2);
-    }
-    // far skyline
-    ctx.fillStyle = '#0d1a2c';
-    var bld = [[40,330,120,210],[170,290,80,250],[760,310,110,230],[860,270,90,270],[620,360,90,180]];
-    bld.forEach(function(b){ ctx.fillRect(b[0], b[1], b[2], b[3]); });
-    // distant light dots
-    ctx.fillStyle = 'rgba(255,210,130,.20)';
-    for (var k=0;k<16;k++){ var bx = 56 + (k%8)*132 + (k>7?20:0), by = 350 + (k>7?46:0) + ((k*37)%40); ctx.fillRect(bx, by, 6, 8); }
-    // floor
-    var fl = ctx.createLinearGradient(0,400,0,H);
-    fl.addColorStop(0,'#111c2b'); fl.addColorStop(1,'#070b12');
-    ctx.fillStyle = fl; ctx.fillRect(0,400,W,140);
-    ctx.strokeStyle = 'rgba(120,170,220,.14)'; ctx.lineWidth = 1;
-    for (var g=0; g<=12; g++){ var gx = g*80; ctx.beginPath(); ctx.moveTo(gx,400); ctx.lineTo(480 + (gx-480)*1.7, H); ctx.stroke(); }
-    for (var r=0; r<5; r++){ var gy = 400 + r*r*6.2; ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
-
-    // radar ring behind target (always faintly visible like an objective zone)
-    ctx.save();
-    ctx.strokeStyle = xrayOn ? 'rgba(56,207,255,.30)' : 'rgba(120,140,170,.18)';
-    ctx.lineWidth = 1.5; ctx.setLineDash([6, 8]);
-    ctx.beginPath(); ctx.ellipse(480, 452, 290, 34, 0, 0, Math.PI*2); ctx.stroke();
-    ctx.restore();
-
-    // 1) wall top is at y=300; target feet at y=472 (upper body rises above the wall)
-    var feetY = 472;
-
-    // 2) wall
-    var wx = 252, wy = 300, ww = 456, wh = 178;
-    var wg = ctx.createLinearGradient(0, wy, 0, wy+wh);
-    wg.addColorStop(0,'#26364c'); wg.addColorStop(.12,'#1d2b3f'); wg.addColorStop(1,'#131d2c');
-    // shadow on floor
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(wx+ww/2, wy+wh+6, ww/2+16, 12, 0, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = wg; ctx.fillRect(wx, wy, ww, wh);
-    // bricks
-    ctx.strokeStyle = 'rgba(8,12,20,.55)'; ctx.lineWidth = 2;
-    for (var row=0; row<6; row++){
-      var yy = wy + 4 + row*30;
-      ctx.beginPath(); ctx.moveTo(wx, yy); ctx.lineTo(wx+ww, yy); ctx.stroke();
-      var off = (row%2) ? 38 : 0;
-      for (var cx0 = wx + off; cx0 < wx+ww; cx0 += 76){
-        ctx.beginPath(); ctx.moveTo(cx0, yy); ctx.lineTo(cx0, Math.min(yy+30, wy+wh)); ctx.stroke();
-      }
-    }
-    // top highlight
-    ctx.fillStyle = 'rgba(150,200,255,.16)'; ctx.fillRect(wx, wy, ww, 4);
-    // wall label
-    ctx.fillStyle = 'rgba(8,13,22,.72)'; ctx.fillRect(wx+16, wy+14, 96, 24);
-    ctx.fillStyle = '#9fb3cf'; ctx.font = '700 12px ui-monospace,Menlo,Consolas,monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillText('TƯỜNG CHE', wx+25, wy+27);
-
-    if (!xrayOn){
-      // target drawn before wall would be hidden; draw it now then repaint wall over it for clean occlusion
-      drawTarget(tx, feetY, t, false, rb, 1.0);
-      ctx.fillStyle = wg; ctx.fillRect(wx, wy, ww, wh);
-      ctx.strokeStyle = 'rgba(8,12,20,.55)'; ctx.lineWidth = 2;
-      for (var row2=0; row2<6; row2++){
-        var yy2 = wy + 4 + row2*30;
-        ctx.beginPath(); ctx.moveTo(wx, yy2); ctx.lineTo(wx+ww, yy2); ctx.stroke();
-        var off2 = (row2%2) ? 38 : 0;
-        for (var cx1 = wx + off2; cx1 < wx+ww; cx1 += 76){ ctx.beginPath(); ctx.moveTo(cx1, yy2); ctx.lineTo(cx1, Math.min(yy2+30, wy+wh)); ctx.stroke(); }
-      }
-      ctx.fillStyle = 'rgba(150,200,255,.16)'; ctx.fillRect(wx, wy, ww, 4);
-      ctx.fillStyle = 'rgba(8,13,22,.72)'; ctx.fillRect(wx+16, wy+14, 96, 24);
-      ctx.fillStyle = '#9fb3cf'; ctx.fillText('TƯỜNG CHE', wx+25, wy+27);
-      // label when hidden
-      ctx.fillStyle = 'rgba(8,13,22,.78)'; ctx.fillRect(wx+ww-196, wy+14, 180, 24);
-      ctx.fillStyle = '#ffc27a'; ctx.fillText('MỤC TIÊU: BỊ CHE KHUẤT', wx+ww-186, wy+27);
-    } else {
-      // dim overlay on the wall to suggest glass/X-Ray
-      ctx.fillStyle = 'rgba(6,10,18,.30)'; ctx.fillRect(wx, wy, ww, wh);
-      // glow pass
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 0.42;
-      drawTarget(tx, feetY, t, true, rb, 1.06);
-      ctx.restore();
-      // crisp X-Ray pass on top of wall
-      drawTarget(tx, feetY, t, true, rb, 1.0);
-      // scan lines over silhouette
-      ctx.save();
-      ctx.globalAlpha = 0.16; ctx.fillStyle = '#ffffff';
-      for (var sy2 = 250; sy2 < 400; sy2 += 6){ ctx.fillRect(tx-62, sy2, 124, 1); }
-      ctx.restore();
-      // marker + label
-      var my = feetY - 232;
-      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(tx, my+10); ctx.lineTo(tx-8, my); ctx.lineTo(tx+8, my); ctx.closePath(); ctx.stroke();
-      ctx.font = '800 12px ui-monospace,Menlo,Consolas,monospace'; ctx.textAlign = 'center';
-      var lab = 'MỤC TIÊU · X-RAY 7 MÀU';
-      var lw = ctx.measureText(lab).width + 20;
-      ctx.fillStyle = 'rgba(6,10,18,.78)'; ctx.fillRect(tx - lw/2, my - 30, lw, 24);
-      ctx.fillStyle = '#bff0ff'; ctx.fillText(lab, tx, my - 18);
-      ctx.textAlign = 'left';
-    }
-
-    // HUD bottom-left
-    ctx.fillStyle = 'rgba(7,11,18,.72)'; ctx.fillRect(18, H-48, 328, 30);
-    ctx.fillStyle = xrayOn ? '#9fe8ff' : '#8090a8'; ctx.font = '700 12px ui-monospace,Menlo,Consolas,monospace';
-    ctx.fillText(xrayOn ? 'X-RAY: BẬT · 7 MÀU · OUTLINE 2.5' : 'X-RAY: TẮT · TRANG PHỤC GỐC', 30, H-33);
-    ctx.fillStyle = 'rgba(7,11,18,.72)'; ctx.fillRect(W-214, H-48, 196, 30);
-    ctx.fillStyle = '#c9d6ea'; ctx.textAlign = 'right'; ctx.fillText('_Time.y = ' + t.toFixed(2) + ' s', W-30, H-33); ctx.textAlign = 'left';
-  }
-
-  var running = true, t0 = performance.now(), tPause = 0, tCur = 0;
-  function frame(now){
-    if (running) tCur = (now - t0) / 1000; else tCur = tPause;
-    drawScene(tCur);
-    requestAnimationFrame(frame);
-  }
-  function sync(){
-    stateEl.textContent = 'X-Ray: ' + (optXray.checked ? 'BẬT' : 'TẮT');
-    tagX.classList.toggle('on', optXray.checked);
-    tagX.textContent = optXray.checked ? 'X-RAY 7 MÀU' : 'X-RAY TẮT';
-    tagR.classList.toggle('on', optXray.checked && optRb.checked);
-    tagR.hidden = !optXray.checked;
-  }
-  [optXray, optRb].forEach(function(el){ el.addEventListener('change', sync); });
-  sync();
-  // pause animation when tab hidden (saves battery)
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden){ if (running){ tPause = tCur; running = false; } }
-    else if (!running){ t0 = performance.now() - tPause*1000; running = true; }
-  });
-  requestAnimationFrame(frame);
-})();
-</script>
 <script src="pwa.js"></script>
-<p style="color:#8d9bb2;font-size:13px">Kho mod &amp; tool: <a href="mods.html">mods.html</a></p>
 </body>
 </html>

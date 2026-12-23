@@ -3,122 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
-<title>HLK Mod Maker — vá XRay 7 màu cho FFVN 1.131.3</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#070a10">
+<meta name="theme-color" content="#07070e">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="Công cụ web offline vá XRay 7 màu cho bundle Free Fire VN 1.131.3: chọn màu, độ đậm, độ mờ, độ dày viền, tải ZIP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
+<title>Mod Maker — vá XRay 7 màu FFVN 1.131.3</title>
+<meta name="description" content="Chọn màu, bấm vá và tải ZIP. Chạy hoàn toàn trong trình duyệt, không upload file.">
 <style>
-:root{--bg:#070a10;--panel:#101725;--panel2:#162033;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);--txt:#e9eff9;--muted:#8d9bb2;--muted2:#68758c;--acc:#a855f7;--acc2:#38cfff;--rain:linear-gradient(90deg,#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{--bg:#07070e;--panel:#0f0f1c;--panel2:#161626;--line:#1c1c2e;--line2:#26263c;--muted:#7a7aa8;--dim:#b0b0d0;--text:#eaeaf8;--gold:#f5c451;--gold2:#ff9a2e;--cyan:#38cfff;--violet:#a855f7;--red:#ff4d4d;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{min-height:100vh;color:var(--txt);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.16),transparent 60%),radial-gradient(800px 480px at -5% 0%,rgba(56,207,255,.10),transparent 60%),var(--bg)}
+body{min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 480px at 88% -6%,rgba(245,196,81,.10),transparent 60%),radial-gradient(800px 460px at -8% 2%,rgba(56,207,255,.09),transparent 60%),var(--bg)}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;background:var(--rain);color:#0a0714;flex:none}
-.top h1{font-size:20px;margin:0;letter-spacing:-.3px}
-.top .sub{font-size:12px;color:var(--muted)}
-.top .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);font-weight:650;font-size:13.5px;cursor:pointer;transition:.15s}
-.btn:hover{background:#1e2a44}.btn-primary{border-color:transparent;background:linear-gradient(120deg,#8b5cf6,#d946ef 60%,#38cfff);color:#0a0714}
-.btn-primary:disabled{opacity:.45;cursor:not-allowed}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:0 0 12px}
-.warn{display:flex;gap:11px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,77,77,.34);background:linear-gradient(120deg,rgba(255,77,77,.13),rgba(255,154,46,.06));font-size:13px;color:#e6c9c9;margin-top:14px}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2));flex:none}
+.top h1{font-size:18px;margin:0;line-height:1.2;letter-spacing:-.2px}
+.top .sub{font-size:11.5px;color:var(--muted);line-height:1.3}
+.top .back{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:6px 12px;background:var(--panel);white-space:nowrap}
+.card{border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel) 60%);border-radius:20px;padding:18px;margin-top:14px}
+.step{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px;font-weight:800;letter-spacing:-.1px}
+.step i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:900;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.pick{display:flex;align-items:center;gap:13px;min-height:64px;padding:11px 14px;border-radius:15px;border:1.5px dashed var(--line2);background:#0a0a15;cursor:pointer;transition:border-color .15s,background .15s}
+.pick:hover,.pick:active{border-color:rgba(245,196,81,.5);background:#0d0d1b}
+.pick .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.25);flex:none}
+.pick b{display:block;font-size:14.5px;line-height:1.3}
+.pick small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.pick.done{border-style:solid;border-color:rgba(77,255,122,.4);background:rgba(77,255,122,.05)}
+.swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 0}
+.sw{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--c,#333);padding:0;cursor:pointer;flex:none;transition:transform .12s,box-shadow .12s,border-color .12s;display:grid;place-items:center}
+.sw:active{transform:scale(.93)}
+.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 0 18px var(--c,transparent);transform:scale(1.06)}
+.sw.rainbow{width:100%;height:44px;border-radius:13px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;font-weight:800;justify-content:flex-start}
+.sw.rainbow .rb{width:24px;height:24px;border-radius:50%;background:conic-gradient(#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff,#ff4d4d);flex:none;box-shadow:0 0 10px rgba(196,107,255,.35)}
+.sw.rainbow .tick{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold);opacity:0}
+.sw.rainbow[aria-pressed="true"]{border-color:rgba(245,196,81,.6);background:rgba(245,196,81,.08);box-shadow:none;transform:none}
+.sw.rainbow[aria-pressed="true"] .tick{opacity:1}
+.sw.custom{border-style:dashed;border-color:var(--line2);background:transparent;overflow:hidden}
+.sw.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.sw.custom span{font-size:20px;font-weight:800;color:var(--dim);pointer-events:none}
+.sw.custom[aria-pressed="true"]{border-style:solid;border-color:#fff}
+.picked{margin:11px 0 0;font-size:13px;color:var(--muted)}
+.picked b{color:var(--text)}
+.picked .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid rgba(255,255,255,.25)}
+.advanced{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.advanced summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:13px;font-weight:700;color:var(--dim);display:flex;align-items:center;justify-content:space-between;user-select:none}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary:after{content:"▾";font-size:13px;color:var(--muted);transition:transform .15s}
+.advanced[open] summary:after{transform:rotate(180deg)}
+.adv-body{padding:2px 16px 16px;display:grid;gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;font-weight:700;color:#cfd9ea;display:flex;justify-content:space-between;align-items:center}
+.field label output{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.field input[type=range]{width:100%;accent-color:var(--gold);height:26px}
+.field small{font-size:11px;color:var(--muted)}
+.reset{justify-self:start;border:1px solid var(--line2);background:transparent;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--dim);cursor:pointer}
+.reset:active{transform:scale(.97)}
+.run{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#140d02;font-weight:900;font-size:16px;letter-spacing:-.1px;cursor:pointer;box-shadow:0 8px 24px rgba(245,196,81,.18);transition:transform .12s,opacity .15s}
+.run:active{transform:scale(.985)}
+.run:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.pbar{height:8px;border-radius:99px;background:#0a0a15;border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan));transition:width .2s}
+.status{font-size:12.5px;color:var(--muted);margin-top:8px;font-family:var(--mono);line-height:1.5}
+.report{margin-top:10px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#0a0a15;font-family:var(--mono);font-size:11.5px;line-height:1.6;padding:10px;white-space:pre-wrap;word-break:break-word;color:var(--dim)}
+.warn{display:flex;gap:12px;margin-top:16px;padding:13px 15px;border-radius:16px;border:1px solid rgba(255,77,77,.3);background:linear-gradient(120deg,rgba(255,77,77,.1),rgba(255,154,46,.04));font-size:12.5px;line-height:1.55;color:#e6c9c9}
 .warn b{color:#ffd2d2}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field label{font-size:12.5px;font-weight:700;color:#cfd9ea}
-.field small{font-size:11px;color:var(--muted2)}
-input[type=file]{width:100%;padding:10px;border-radius:10px;border:1px dashed var(--line2);background:#0a111d;font-size:12.5px}
-input[type=range]{width:100%;accent-color:var(--acc)}
-input[type=color]{width:46px;height:34px;border:1px solid var(--line2);border-radius:8px;background:#0a111d;padding:2px}
-.ctl{display:flex;align-items:center;gap:10px}
-.ctl output{font-family:var(--mono);font-size:12px;color:#a9d8ff;min-width:48px;text-align:right}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:12.5px;font-weight:650;cursor:pointer}
-.chip input{accent-color:var(--acc)}
-.pbar{height:10px;border-radius:99px;background:#0a111d;border:1px solid var(--line);overflow:hidden;margin-top:10px}
-.pbar i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
-.status{font-size:12.5px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
-.report{margin-top:10px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0a111d;font-family:var(--mono);font-size:11.5px;line-height:1.6;padding:10px;white-space:pre-wrap}
-.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
-.tbl th,.tbl td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
-.tbl th{color:var(--muted2);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px}
-.hint{font-size:12px;color:var(--muted2);margin-top:8px}
-@media (max-width:640px){.top h1{font-size:17px}.card{padding:13px}}
+.warn .wico{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,77,77,.18);color:#ffb0b0;font-weight:900;font-size:13px}
+code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+.hint{font-size:11.5px;color:var(--muted);margin:12px 2px 0;line-height:1.55}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--dim);border-bottom:1px dotted var(--line2)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="logo">HLK</span>
+    <span class="brand">SF</span>
     <div>
-      <h1>HLK Mod Maker</h1>
-      <div class="sub">Vá XRay 7 màu cho bundle FFVN 1.131.3 · chạy 100% trong trình duyệt, không cần mạng</div>
+      <h1>Mod Maker</h1>
+      <div class="sub">XRay 7 màu · FFVN 1.131.3</div>
     </div>
-    <nav class="links">
-      <a class="btn" href="index.html">Shader Maker</a>
-      <a class="btn" href="dinh_vi.html">Định vị 7 màu</a>
-    </nav>
+    <a class="back" href="mods.html">← Kho mod</a>
   </header>
 
-  <div class="warn">
-    <div>
-      <b>Cảnh báo:</b> công cụ sửa tài nguyên hiển thị (X-Ray/chams). Dùng trong game có thể vi phạm Điều khoản và <b>bị ban tài khoản</b> — tự chịu rủi ro. Không có anti-ban. Hãy sao lưu thư mục <code>contentcache/Optional/android</code> trước khi cài.
+  <section class="card">
+    <h2 class="step"><i>1</i> Chọn thư mục bundle</h2>
+    <label class="pick" id="pickBox">
+      <input type="file" id="folder" webkitdirectory multiple hidden>
+      <span class="ico">📁</span>
+      <span>
+        <b id="pickTitle">Bấm để chọn thư mục</b>
+        <small id="pickSub">contentcache/Optional/android · chỉ đọc trên máy, không upload</small>
+      </span>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2 class="step"><i>2</i> Chọn màu</h2>
+    <div class="swatches" id="swatches" role="group" aria-label="Chọn màu">
+      <button type="button" class="sw rainbow" data-mode="cycle" aria-pressed="true" title="7 màu tự động" aria-label="7 màu tự động"><span class="rb"></span><span>7 màu tự động</span><span class="tick">✓ Đang chọn</span></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#38cfff" style="--c:#38cfff" aria-pressed="false" title="Xanh dương" aria-label="Xanh dương"></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#ff4d4d" style="--c:#ff4d4d" aria-pressed="false" title="Đỏ" aria-label="Đỏ"></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#f5c451" style="--c:#f5c451" aria-pressed="false" title="Vàng" aria-label="Vàng"></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#4dff7a" style="--c:#4dff7a" aria-pressed="false" title="Lục" aria-label="Lục"></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#a855f7" style="--c:#a855f7" aria-pressed="false" title="Tím" aria-label="Tím"></button>
+      <button type="button" class="sw" data-mode="solid" data-color="#ff6bd6" style="--c:#ff6bd6" aria-pressed="false" title="Hồng" aria-label="Hồng"></button>
+      <label class="sw custom" id="customSw" title="Màu khác" aria-label="Màu khác">
+        <input type="color" id="color" value="#38cfff">
+        <span>+</span>
+      </label>
     </div>
+    <p class="picked" id="picked">Đang chọn: <b>7 màu tự động</b></p>
+    <input type="radio" name="mode" value="cycle" checked hidden>
+    <input type="radio" name="mode" value="solid" hidden>
+
+    <details class="advanced">
+      <summary>Tinh chỉnh thêm (không bắt buộc)</summary>
+      <div class="adv-body">
+        <div class="field">
+          <label for="intensity">Độ đậm màu <output id="intensityOut">0.80</output></label>
+          <input type="range" id="intensity" min="0.2" max="1.6" step="0.05" value="0.8">
+          <small>Thấp = nhạt · cao = rực hơn</small>
+        </div>
+        <div class="field">
+          <label for="opacity">Độ mờ (alpha) <output id="opacityOut">0.40</output></label>
+          <input type="range" id="opacity" min="0.15" max="1" step="0.05" value="0.4">
+          <small>Thấp = mờ · cao = đặc</small>
+        </div>
+        <div class="field">
+          <label for="outline">Độ dày viền <output id="outlineOut">1.2</output></label>
+          <input type="range" id="outline" min="0" max="6" step="0.1" value="1.2">
+          <small>0 = không viền</small>
+        </div>
+        <button type="button" class="reset" id="resetAdv">↺ Về mặc định</button>
+      </div>
+    </details>
+  </section>
+
+  <button class="run" id="run" disabled>⚡ Vá &amp; tải ZIP</button>
+  <div class="pbar"><i id="bar"></i></div>
+  <div class="status" id="status">Chưa chọn thư mục.</div>
+  <div id="result"></div>
+  <p class="hint">ZIP chỉ gồm bundle đã vá, giữ nguyên đường dẫn + báo cáo. Bundle không hỗ trợ được giữ nguyên. Không sửa <code>fileinfo</code>.</p>
+
+  <div class="warn">
+    <div class="wico">!</div>
+    <div><b>CẢNH BÁO:</b> sửa tài nguyên hiển thị trong game có thể vi phạm Điều khoản và <b>bị khoá tài khoản</b> — không anti-ban. Sao lưu <code>contentcache/Optional/android</code> trước khi cài.</div>
   </div>
 
-  <section class="card">
-    <h2>1 · Chọn dữ liệu</h2>
-    <div class="field">
-      <label for="folder">Chọn thư mục chứa bundle (ví dụ: contentcache/Optional/android)</label>
-      <input type="file" id="folder" webkitdirectory multiple>
-      <small>Trình duyệt chỉ đọc file trên máy bạn — không upload lên đâu cả.</small>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>2 · Tùy chọn màu &amp; hiệu ứng</h2>
-    <div class="row">
-      <div class="field">
-        <label>Kiểu màu</label>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="mode" value="cycle" checked> 7 màu tự động</label>
-          <label class="chip"><input type="radio" name="mode" value="solid"> 1 màu tùy chọn</label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="color">Màu (khi chọn 1 màu)</label>
-        <div class="ctl"><input type="color" id="color" value="#38cfff"><small>Thân nhân vật/vũ khí</small></div>
-      </div>
-      <div class="field">
-        <label for="intensity">Độ đậm màu</label>
-        <div class="ctl"><input type="range" id="intensity" min="0.2" max="1.6" step="0.05" value="1"><output id="intensityOut">1.00</output></div>
-        <small>Thấp = nhạt, cao = đậm/rực hơn</small>
-      </div>
-      <div class="field">
-        <label for="opacity">Độ mờ (alpha)</label>
-        <div class="ctl"><input type="range" id="opacity" min="0.15" max="1" step="0.05" value="1"><output id="opacityOut">1.00</output></div>
-        <small>Thấp = mờ, cao = đậm/đặc</small>
-      </div>
-      <div class="field">
-        <label for="outline">Độ dày viền</label>
-        <div class="ctl"><input type="range" id="outline" min="0" max="6" step="0.5" value="2.5"><output id="outlineOut">2.5</output></div>
-        <small>0 = không viền</small>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>3 · Vá &amp; tải ZIP</h2>
-    <button class="btn btn-primary" id="run" disabled>⚙ Vá &amp; tải ZIP</button>
-    <div class="pbar"><i id="bar"></i></div>
-    <div class="status" id="status">Chưa chọn file.</div>
-    <div id="result"></div>
-    <p class="hint">Kết quả ZIP chỉ gồm các bundle đã vá, giữ nguyên đường dẫn tương đối + một file báo cáo. Bundle không hỗ trợ (Unity 2022.3.47f1…) được giữ nguyên và ghi vào báo cáo. Không sửa <code>fileinfo</code>.</p>
-  </section>
+  <div class="foot">
+    <span>◆ HLK mod (hoanglam)</span>
+    <a href="mods.html">Kho mod</a>
+    <a href="dinh_vi.html">Định vị 7 màu</a>
+    <a href="gloo_anh_that.html">Bom keo ảnh thật</a>
+  </div>
 </div>
 <script src="mod_maker_core.js"></script>
 <script src="mod_maker.js"></script>

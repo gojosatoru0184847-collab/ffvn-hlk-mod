@@ -5,97 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kho mod &amp; tool — HLK Mod</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#070a10">
+<meta name="theme-color" content="#07070e">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#070a10;--panel:#101725;--line:rgba(255,255,255,.09);--txt:#e9eff9;--muted:#8d9bb2}
+:root{
+  --bg:#07070e; --bg2:#0c0c16; --panel:#0f0f1c; --panel2:#161626;
+  --line:#1c1c2e; --line2:#26263c; --muted:#7a7aa8; --dim:#b0b0d0; --text:#eaeaf8;
+  --gold:#f5c451; --gold2:#ff9a2e; --cyan:#38cfff; --violet:#a855f7; --green:#4dff7a; --red:#ff4d4d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.brand{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ff7a1a,#ff4d2e);font-weight:900;color:#160902}
-.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
-.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
-.hero h1{font-size:26px;margin:0 0 8px}
-.hero .lead{color:var(--muted);margin:0}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+body{
+  min-height:100vh; color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -6%, rgba(245,196,81,.10), transparent 60%),
+    radial-gradient(800px 460px at -8% 2%, rgba(56,207,255,.09), transparent 60%),
+    radial-gradient(700px 420px at 50% 108%, rgba(168,85,247,.08), transparent 60%),
+    var(--bg);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 18px 46px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.brand{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2));flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:4px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);white-space:nowrap}
+.pill.gold{color:var(--gold);border-color:rgba(245,196,81,.35);background:rgba(245,196,81,.08)}
+.pill.cyan{color:var(--cyan);border-color:rgba(56,207,255,.3);background:rgba(56,207,255,.07)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:30px 26px;margin-bottom:26px;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%)}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(245,196,81,.16),transparent);pointer-events:none}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-1px;margin:10px 0 10px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--gold2) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--dim);max-width:720px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:700;font-size:14px;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(245,196,81,.45)}
+.btn-gold{border-color:transparent;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#140d02}
+.btn-cyan{border-color:transparent;background:linear-gradient(120deg,#8fe4ff,#c9b6ff);color:#0a1420}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.sec-head .sub{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media (max-width:680px){.cards{grid-template-columns:1fr}}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;color:inherit;text-decoration:none;transition:border-color .15s, transform .15s}
-.card:hover{border-color:rgba(255,122,26,.5);transform:translateY(-1px)}
-.card .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,122,26,.14);font-size:20px;margin-bottom:10px}
-.card h3{margin:0 0 4px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:13.5px}
-.card .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-.tag{border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:11.5px;color:var(--muted)}
-h2{font-size:19px;margin:28px 0 10px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
-.hash{word-break:break-all;font-family:ui-monospace,monospace;font-size:11.5px;color:#9fb2cc}
-.note{color:var(--muted);font-size:13px}
-.warn{border:1px solid rgba(255,77,77,.4);background:rgba(255,77,77,.1);border-radius:12px;padding:14px 16px;margin-top:26px}
-a{color:#38cfff}
+.card{position:relative;display:block;overflow:hidden;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;transition:border-color .18s,transform .18s}
+.card:hover{border-color:rgba(245,196,81,.45);transform:translateY(-2px)}
+.card:after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:80%;background:radial-gradient(closest-side,rgba(245,196,81,.10),transparent);pointer-events:none;opacity:0;transition:opacity .2s}
+.card:hover:after{opacity:1}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:12px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.25)}
+.card h3{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.tag.g{color:var(--gold);border-color:rgba(245,196,81,.3)}
+.tag.c{color:var(--cyan);border-color:rgba(56,207,255,.3)}
+.tag.v{color:#d9b3ff;border-color:rgba(168,85,247,.35)}
+.files{display:grid;gap:10px}
+.file{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px 15px}
+.file .nm{font-weight:700;font-size:14.5px;word-break:break-all}
+.file .ds{color:var(--muted);font-size:12.5px}
+.file .sz{font-family:var(--mono);font-size:13px;color:var(--gold);white-space:nowrap}
+.file .hs{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:#8b8bb0;word-break:break-all}
+.steps{counter-reset:st;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:13px 15px 13px 52px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);font-size:14.5px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#140d02;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+code{font-family:var(--mono);font-size:.92em;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.warn{display:flex;gap:13px;margin-top:26px;padding:16px 17px;border-radius:16px;border:1px solid rgba(255,77,77,.32);background:linear-gradient(120deg,rgba(255,77,77,.12),rgba(255,154,46,.05));font-size:14px;color:#e8cccc}
+.warn b{color:#ffd2d2}
+.warn .wico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,77,77,.18);color:#ffb0b0;font-weight:900}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.foot a{color:var(--dim);border-bottom:1px dotted var(--line2)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div class="brand">SF</div><span class="pill">HLK Mod</span><span class="pill">FFVN Android 1.131.3</span></div>
+  <div class="top">
+    <div class="brand">SF</div>
+    <span class="pill gold">HLK Mod</span>
+    <span class="pill">FFVN Android 1.131.3</span>
+    <span class="pill cyan">Offline PWA</span>
+  </div>
 
-<div class="hero">
-<h1>Kho mod &amp; tool HLK</h1>
-<p class="lead">Tất cả trang mod và tool trong một chỗ. Mở được offline (PWA), không cần mạng sau lần đầu.</p>
-</div>
+  <section class="hero">
+    <span class="eyebrow">◆ HLK MOD STUDIO</span>
+    <h1>Kho mod &amp; tool <em>FFVN</em></h1>
+    <p>Một chỗ cho tất cả: tool shader, định vị / xuyên keo, bom keo ảnh thật và mod maker. Chạy offline như app, không cần mạng sau lần mở đầu.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="index.html">🧪 Mở Tool Shader</a>
+      <a class="btn btn-cyan" href="dinh_vi.html">👁 Định vị / xuyên keo</a>
+      <a class="btn" href="gloo_anh_that.html">🖼 Bom keo ảnh thật</a>
+    </div>
+  </section>
 
-<div class="cards">
-  <a class="card" href="index.html">
-    <div class="ico">🧪</div>
-    <h3>Tool Shader</h3>
-    <p>Xem, chỉnh, mô phỏng 144 shader Free Fire VN và xuất báo cáo.</p>
-    <div class="tags"><span class="tag">Shader Maker</span><span class="tag">Offline</span></div>
-  </a>
-  <a class="card" href="mod_maker.html">
-    <div class="ico">🛠</div>
-    <h3>Mod Maker</h3>
-    <p>Vá XRay 7 màu cho bundle FFVN 1.131.3 ngay trên trình duyệt.</p>
-    <div class="tags"><span class="tag">XRay</span><span class="tag">1.131.3</span></div>
-  </a>
-  <a class="card" href="dinh_vi.html">
-    <div class="ico">👁</div>
-    <h3>Định vị / xuyên keo</h3>
-    <p>Nhìn xuyên tường thấy địch, đồng đội; bản mới không đụng tường keo.</p>
-    <div class="tags"><span class="tag">Heavy 312 MB</span><span class="tag">204 bundle</span></div>
-  </a>
-  <a class="card" href="gloo_anh_that.html">
-    <div class="ico">🖼</div>
-    <h3>Bom keo ảnh thật</h3>
-    <p>Một mod ảnh áp cho toàn bộ 76 bundle tường keo, 329 tên skin.</p>
-    <div class="tags"><span class="tag">Multi 218 MB</span><span class="tag">76 bundle</span></div>
-  </a>
-</div>
+  <div class="sec-head"><h2>Mod &amp; Tool</h2><span class="sub">Mở trực tiếp · không cần đăng nhập</span></div>
+  <div class="cards">
+    <a class="card" href="index.html">
+      <div class="ico">🧪</div>
+      <h3>Tool Shader</h3>
+      <p>Xem, chỉnh và mô phỏng 144 shader Free Fire VN; xuất báo cáo, shader template.</p>
+      <div class="tags"><span class="tag g">Shader Maker</span><span class="tag c">144 shader</span></div>
+    </a>
+    <a class="card" href="mod_maker.html">
+      <div class="ico">🛠</div>
+      <h3>Mod Maker</h3>
+      <p>Chọn màu, độ đậm, độ mờ, độ dày viền — vá XRay 7 màu cho bundle 1.131.3 ngay trên web.</p>
+      <div class="tags"><span class="tag v">Chọn màu</span><span class="tag">1.131.3</span></div>
+    </a>
+    <a class="card" href="dinh_vi.html">
+      <div class="ico">👁</div>
+      <h3>Định vị / xuyên keo</h3>
+      <p>Nhìn xuyên tường thấy địch, đồng đội và vũ khí. Bản mới không đụng tường keo.</p>
+      <div class="tags"><span class="tag g">Heavy 312 MB</span><span class="tag">146 bundle</span></div>
+    </a>
+    <a class="card" href="gloo_anh_that.html">
+      <div class="ico">🖼</div>
+      <h3>Bom keo ảnh thật</h3>
+      <p>Một mod ảnh áp cho toàn bộ 76 bundle tường keo — 329 tên skin, không lặp hình.</p>
+      <div class="tags"><span class="tag g">Multi 218 MB</span><span class="tag c">76 bundle</span></div>
+    </a>
+  </div>
 
-<h2 id="file-mod">File mod (zip)</h2>
-<p class="note">Các file zip chưa được host trên web này (file ảnh chứa ảnh cá nhân, file định vị rất nặng). Dùng đúng tên + hash dưới đây khi nhận file từ kênh chia sẻ của shop.</p>
-<table>
-<tr><th>File</th><th>Dung lượng</th><th>SHA-256</th></tr>
-<tr><td><code>HLK_BomKeo_AnhThat_Multi_1.131.3.zip</code><br><span class="note">mod ảnh tường keo · 76 bundle</span></td><td>218.361.369 B</td><td class="hash">37cbd2e64d3416fdb6f23d57045e780349bddbaff8841dff5254193dec294d0d</td></tr>
-<tr><td><code>DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</code><br><span class="note">định vị đầy đủ · bản dịu mắt, bỏ tường keo</span></td><td>312.015.053 B</td><td class="hash">385a4736323c6bcc3f35f22b63fe3ce124124ca5e5e68c33ec4bd3fd9056cd4d</td></tr>
-<tr><td><code>KhoiPhuc_XoaDinhVi_FFVN_Android_1.131.3.zip</code><br><span class="note">khôi phục gốc, xoá mod định vị</span></td><td>312.317.042 B</td><td class="hash">2830685cfcba429e220ea751a2ae455740355d50f1802d7938e7f153bafb4767</td></tr>
-</table>
+  <div class="sec-head" id="file-mod"><h2>File mod</h2><span class="sub">Zip chưa host trên web — đối chiếu hash khi nhận file</span></div>
+  <div class="files">
+    <div class="file">
+      <div><div class="nm">HLK_BomKeo_AnhThat_Multi_1.131.3.zip</div><div class="ds">Mod ảnh tường keo · 76 bundle · 341 texture · 329 skin</div></div>
+      <div class="sz">218.361.369 B</div>
+      <div class="hs">sha256 37cbd2e64d3416fdb6f23d57045e780349bddbaff8841dff5254193dec294d0d</div>
+    </div>
+    <div class="file">
+      <div><div class="nm">DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</div><div class="ds">Định vị đầy đủ · bản dịu mắt · bỏ tường keo</div></div>
+      <div class="sz">312.015.053 B</div>
+      <div class="hs">sha256 385a4736323c6bcc3f35f22b63fe3ce124124ca5e5e68c33ec4bd3fd9056cd4d</div>
+    </div>
+    <div class="file">
+      <div><div class="nm">KhoiPhuc_XoaDinhVi_FFVN_Android_1.131.3.zip</div><div class="ds">Khôi phục gốc — xoá mod định vị</div></div>
+      <div class="sz">312.317.042 B</div>
+      <div class="hs">sha256 2830685cfcba429e220ea751a2ae455740355d50f1802d7938e7f153bafb4767</div>
+    </div>
+  </div>
 
-<h2>Cài đặt</h2>
-<ol class="note">
-<li>Tải file zip tương ứng, giải nén.</li>
-<li>Gộp thư mục <code>com.garena.ffvn</code> vào <code>Android/data/</code> (chọn Gộp/Merge, ghi đè).</li>
-<li>Mở game FFVN Android đúng phiên bản 1.131.3.</li>
-</ol>
+  <div class="sec-head"><h2>Cài đặt</h2><span class="sub">Android · FFVN 1.131.3</span></div>
+  <ol class="steps">
+    <li>Tải zip tương ứng và giải nén.</li>
+    <li>Gộp thư mục <code>com.garena.ffvn</code> vào <code>Android/data/</code> (chọn Gộp/Merge, ghi đè).</li>
+    <li>Nếu cài cả 2 mod: cài <b>định vị trước</b>, <b>mod ảnh sau</b>.</li>
+    <li>Mở game đúng phiên bản 1.131.3 và kiểm tra.</li>
+  </ol>
 
-<div class="warn">
-<b>CẢNH BÁO:</b> Mod can thiệp tài nguyên hiển thị trong game, có thể vi phạm Điều khoản và bị khoá tài khoản. Không có anti-ban. CHƯA ĐƯỢC THỬ TRONG GAME THẬT. Hãy sao lưu <code>contentcache/Optional/android</code> trước khi cài.
-</div>
+  <div class="warn">
+    <div class="wico">!</div>
+    <div><b>CẢNH BÁO:</b> mod can thiệp tài nguyên hiển thị trong game, có thể vi phạm Điều khoản và bị khoá tài khoản. Không có anti-ban. <b>CHƯA ĐƯỢC THỬ TRONG GAME THẬT</b> ở bản mới. Sao lưu <code>contentcache/Optional/android</code> trước khi cài.</div>
+  </div>
 
-<p class="note" style="margin-top:18px">Trang khác: <a href="dinh_vi.html">Định vị</a> · <a href="gloo_anh_that.html">Bom keo ảnh thật</a> · <a href="index.html">Tool Shader</a></p>
+  <div class="foot">
+    <span>◆ HLK mod (hoanglam)</span>
+    <span>·</span>
+    <a href="dinh_vi.html">Định vị</a>
+    <a href="gloo_anh_that.html">Bom keo ảnh thật</a>
+    <a href="index.html">Tool Shader</a>
+    <a href="mod_maker.html">Mod Maker</a>
+  </div>
 </div>
 <script src="pwa.js"></script>
 </body>
