@@ -87,6 +87,7 @@ Ngoài công cụ học tập, thư mục này còn chứa 3 gói mod **“Đị
 | `tool/mod_adr/build_dinhvi7mau.py` | Script dựng lại gói 1.135.1 + zip từ `FFVN ADR 7 màu.zip` (kèm `lib/` parser v22, LZ4, ShaderParser22). Chạy: `python3 tool/mod_adr/build_dinhvi7mau.py`. |
 | `tool/mod_cc/build_dinhvi7mau_cc.py` | Script dựng lại gói 1.131.3 + zip từ `contentcache/Optional/android` và 47 object XRay 7 màu trong gói 1.135.1 (dùng lại `tool/mod_adr/lib/`). Chạy: `python3 tool/mod_cc/build_dinhvi7mau_cc.py`. |
 | `tool/mod_heavy/build_heavy.py` (+ `dv_heavy.py`, `dv_lib.py`, `package_heavy.py`) | Dựng gói đầy đủ 1.131.3: vá shaders chính, `commonab_shader`, 61 bundle avatar và 123 bundle vũ khí; zero-pad mỗi bundle về đúng kích thước gốc; đóng gói cả 3 zip. Chạy: `python3 tool/mod_heavy/build_heavy.py && python3 tool/mod_heavy/package_heavy.py`. |
+| `tool/mod_maker.html` (+ `mod_maker.js`, `mod_maker_core.js`, `mod_maker_test.js`) | Web tool tĩnh (không server, không CDN) vá XRay 7 màu cho bundle FFVN 1.131.3 ngay trong trình duyệt: chọn thư mục, kiểu màu (7 màu tự động / 1 màu), độ đậm, độ mờ (alpha), độ dày viền; xuất ZIP + báo cáo. Core JS được oracle test với bản Python (`node tool/mod_maker_test.js`): SerializedFile giống hệt. Mở `tool/mod_maker.html`. |
 | `tool/mod_adr/out/`, `tool/mod_cc/out/`, `tool/mod_heavy/out/` | Bundle, `fileinfo`, `README` và `build_report.json` của lần build gần nhất từng gói. |
 
 Thay đổi so với bundle gốc từng phiên bản:
