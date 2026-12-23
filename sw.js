@@ -3,7 +3,7 @@ const CACHE = 'hlk-shader-maker-v1';
 const FILES = [
   './index.html', './style.css', './app.js', './character.js', './preview.js', './data.js',
   './mod_maker.html', './mod_maker.js', './mod_maker_core.js', './mod_maker_test.js',
-  './dinh_vi.html', './gloo_anh_that.html',
+  './dinh_vi.html', './gloo_anh_that.html', './mods.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
 ];
 self.addEventListener('install', (e) => {

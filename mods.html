@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho mod &amp; tool — HLK Mod</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070a10">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#070a10;--panel:#101725;--line:rgba(255,255,255,.09);--txt:#e9eff9;--muted:#8d9bb2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ff7a1a,#ff4d2e);font-weight:900;color:#160902}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero .lead{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+@media (max-width:680px){.cards{grid-template-columns:1fr}}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;color:inherit;text-decoration:none;transition:border-color .15s, transform .15s}
+.card:hover{border-color:rgba(255,122,26,.5);transform:translateY(-1px)}
+.card .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,122,26,.14);font-size:20px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.card .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:11.5px;color:var(--muted)}
+h2{font-size:19px;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.hash{word-break:break-all;font-family:ui-monospace,monospace;font-size:11.5px;color:#9fb2cc}
+.note{color:var(--muted);font-size:13px}
+.warn{border:1px solid rgba(255,77,77,.4);background:rgba(255,77,77,.1);border-radius:12px;padding:14px 16px;margin-top:26px}
+a{color:#38cfff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="brand">SF</div><span class="pill">HLK Mod</span><span class="pill">FFVN Android 1.131.3</span></div>
+
+<div class="hero">
+<h1>Kho mod &amp; tool HLK</h1>
+<p class="lead">Tất cả trang mod và tool trong một chỗ. Mở được offline (PWA), không cần mạng sau lần đầu.</p>
+</div>
+
+<div class="cards">
+  <a class="card" href="index.html">
+    <div class="ico">🧪</div>
+    <h3>Tool Shader</h3>
+    <p>Xem, chỉnh, mô phỏng 144 shader Free Fire VN và xuất báo cáo.</p>
+    <div class="tags"><span class="tag">Shader Maker</span><span class="tag">Offline</span></div>
+  </a>
+  <a class="card" href="mod_maker.html">
+    <div class="ico">🛠</div>
+    <h3>Mod Maker</h3>
+    <p>Vá XRay 7 màu cho bundle FFVN 1.131.3 ngay trên trình duyệt.</p>
+    <div class="tags"><span class="tag">XRay</span><span class="tag">1.131.3</span></div>
+  </a>
+  <a class="card" href="dinh_vi.html">
+    <div class="ico">👁</div>
+    <h3>Định vị / xuyên keo</h3>
+    <p>Nhìn xuyên tường thấy địch, đồng đội; bản mới không đụng tường keo.</p>
+    <div class="tags"><span class="tag">Heavy 312 MB</span><span class="tag">204 bundle</span></div>
+  </a>
+  <a class="card" href="gloo_anh_that.html">
+    <div class="ico">🖼</div>
+    <h3>Bom keo ảnh thật</h3>
+    <p>Một mod ảnh áp cho toàn bộ 76 bundle tường keo, 329 tên skin.</p>
+    <div class="tags"><span class="tag">Multi 218 MB</span><span class="tag">76 bundle</span></div>
+  </a>
+</div>
+
+<h2 id="file-mod">File mod (zip)</h2>
+<p class="note">Các file zip chưa được host trên web này (file ảnh chứa ảnh cá nhân, file định vị rất nặng). Dùng đúng tên + hash dưới đây khi nhận file từ kênh chia sẻ của shop.</p>
+<table>
+<tr><th>File</th><th>Dung lượng</th><th>SHA-256</th></tr>
+<tr><td><code>HLK_BomKeo_AnhThat_Multi_1.131.3.zip</code><br><span class="note">mod ảnh tường keo · 76 bundle</span></td><td>218.361.369 B</td><td class="hash">37cbd2e64d3416fdb6f23d57045e780349bddbaff8841dff5254193dec294d0d</td></tr>
+<tr><td><code>DinhVi7Mau_FFVN_Android_1.131.3_Heavy_xanhdo_sung.zip</code><br><span class="note">định vị đầy đủ · bản dịu mắt, bỏ tường keo</span></td><td>312.015.053 B</td><td class="hash">385a4736323c6bcc3f35f22b63fe3ce124124ca5e5e68c33ec4bd3fd9056cd4d</td></tr>
+<tr><td><code>KhoiPhuc_XoaDinhVi_FFVN_Android_1.131.3.zip</code><br><span class="note">khôi phục gốc, xoá mod định vị</span></td><td>312.317.042 B</td><td class="hash">2830685cfcba429e220ea751a2ae455740355d50f1802d7938e7f153bafb4767</td></tr>
+</table>
+
+<h2>Cài đặt</h2>
+<ol class="note">
+<li>Tải file zip tương ứng, giải nén.</li>
+<li>Gộp thư mục <code>com.garena.ffvn</code> vào <code>Android/data/</code> (chọn Gộp/Merge, ghi đè).</li>
+<li>Mở game FFVN Android đúng phiên bản 1.131.3.</li>
+</ol>
+
+<div class="warn">
+<b>CẢNH BÁO:</b> Mod can thiệp tài nguyên hiển thị trong game, có thể vi phạm Điều khoản và bị khoá tài khoản. Không có anti-ban. CHƯA ĐƯỢC THỬ TRONG GAME THẬT. Hãy sao lưu <code>contentcache/Optional/android</code> trước khi cài.
+</div>
+
+<p class="note" style="margin-top:18px">Trang khác: <a href="dinh_vi.html">Định vị</a> · <a href="gloo_anh_that.html">Bom keo ảnh thật</a> · <a href="index.html">Tool Shader</a></p>
+</div>
+<script src="pwa.js"></script>
+</body>
+</html>
