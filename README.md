@@ -103,3 +103,9 @@ Giới hạn & cảnh báo (ghi rõ trong zip, trang `dinh_vi.html` và README t
 - Chỉ dành cho **Android**: gói 1.135.1 dùng cho game 1.135.1 (OB56); gói 1.131.3 dùng cho game 1.131.3 có `versioninfo` `1313_ASTC` / `1215`. Không dùng cho iOS, không trộn 2 gói.
 - Zip `dvi-ffvn-ob56 xanh đồ+súg.zip` (nhãn iOS 1.135.6 nhưng đường dẫn bên trong theo layout Android) bị khóa ZipCrypto, đã thử ~6,1 tỷ lượt mật khẩu không khớp; chỉ đọc được tên/kích thước/CRC entry nên **không có thành phần DVI** trong cả 3 gói. Gói đầy đủ hiện tại là bản dựng lại từ contentcache 1.131.3 (4 bundle avatar stock + `commonab_shader` + vũ khí), **không phải bản sao DVI**: DVI có ~83 bundle avatar, cache 1.131.3 có 76, nên độ phủ và hiệu ứng cụ thể sẽ khác DVI. Gói đầy đủ thay 188 file; nếu game kiểm tra toàn vẹn/hash ngoài kích thước, mod có thể không có tác dụng hoặc gây lỗi.
 - Trang `dinh_vi.html` chỉ mô phỏng hiệu ứng bằng Canvas 2D, không chạy GLSL thật của game.
+
+## Bom Keo Anh That Multi — `tool/build_gloo_photo_multi.py` + `gloo_anh_that.html`
+
+Thương hiệu: **HLK mod (hoanglam)**.
+
+Mod thay toàn bộ texture bom keo (Gloo Wall) có trong 76 bundle của `contentcache/Optional/android` bằng ảnh user: chân dung vuông 512×512 căn giữa, nền làm mềm, không lặp. Bao gồm 341 texture diffuse và 687 material IceWall; 329 tên skin unique. Script: `tool/mod_heavy/build_gloo_photo_multi.py`; trang giới thiệu offline: `tool/gloo_anh_that.html` (hoặc tại `Download/Zalo/gloo_anh_that.html`). Zip: `HLK_BomKeo_AnhThat_Multi_1.131.3.zip` (218.120.843 B, sha256 `03a6f055dab1f7a477b1a1e4793c391c791b1fba9b7fd6db6c78a878a2156048`) trong `Download/Zalo` (không đưa ảnh thật lên repo).
