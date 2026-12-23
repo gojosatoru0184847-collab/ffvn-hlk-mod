@@ -1,5 +1,5 @@
 /* FFVN Shader Maker - service worker: dung offline + tu cap nhat */
-const CACHE = 'hlk-shader-maker-v3';
+const CACHE = 'hlk-shader-maker-v4';
 const FILES = [
   './index.html', './style.css', './app.js', './character.js', './preview.js', './data.js',
   './mod_maker.html', './mod_maker.js', './mod_maker_core.js', './mod_maker_test.js',

@@ -49,13 +49,11 @@ function optsFromUi() {
   var mode = document.querySelector('input[name=mode]:checked').value;
   var hex = $('#color').value.replace('#', '');
   var color = [parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255];
-  return { mode: mode, color: color, intensity: parseFloat($('#intensity').value), opacity: parseFloat($('#opacity').value), outlineWidth: parseFloat($('#outline').value) };
+  var o = { mode: mode, color: color, intensity: parseFloat($('#intensity').value), opacity: parseFloat($('#opacity').value), outlineWidth: parseFloat($('#outline').value) };
+  var same = $('#outlineSame');
+  if (mode === 'solid' && same && same.checked) o.outline = color.slice();
+  return o;
 }
-['intensity', 'opacity', 'outline'].forEach(function (id) {
-  var el = $('#' + id), out = $('#' + id + 'Out');
-  function sync() { out.textContent = parseFloat(el.value).toFixed(id === 'outline' ? 1 : 2); }
-  el.addEventListener('input', sync); sync();
-});
 folder.addEventListener('change', async function () {
   var all = Array.from(folder.files || []);
   files = [];
@@ -125,49 +123,145 @@ run.addEventListener('click', async function () {
 });
 })();
 
-// chon mau bang 1 cham (vong mau + mau tuy chon)
+// ===== chon mau + xem truoc + tinh chinh =====
 (function () {
+  var COLORS = [
+    ['#38cfff', 'Xanh dương'], ['#ff4d4d', 'Đỏ'], ['#ff9a2e', 'Cam'], ['#f5c451', 'Vàng'], ['#4dff7a', 'Lục'], ['#2ee6c8', 'Ngọc'], ['#a855f7', 'Tím'],
+    ['#ff6bd6', 'Hồng'], ['#ffffff', 'Trắng'], ['#9dff3d', 'Xanh neon'], ['#3b82f6', 'Xanh biển'], ['#ff3b7b', 'Hồng đỏ'], ['#c9d4e0', 'Bạc'], ['#d97bff', 'Tím hồng']
+  ];
+  var PRESETS = {
+    diumat: { i: 0.8, o: 0.4, w: 1.2 },
+    vua: { i: 1.0, o: 0.55, w: 1.6 },
+    ruc: { i: 1.3, o: 0.85, w: 2.4 },
+    toigian: { i: 0.9, o: 0.25, w: 0.6 }
+  };
+  var PV_CYCLE = ['#ff4d4d', '#38cfff', '#a855f7'];
+
   var colorInput = document.getElementById('color');
-  var picked = document.getElementById('picked');
+  var grid = document.getElementById('colorGrid');
+  var rainbowBtn = document.getElementById('rainbowBtn');
   var customSw = document.getElementById('customSw');
-  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('#swatches .sw[data-mode]'));
-  var PRESETS = presetBtns.filter(function (b) { return b.dataset.mode === 'solid'; }).map(function (b) { return b.dataset.color.toLowerCase(); });
+  var customDot = document.getElementById('customDot');
+  var customTxt = document.getElementById('customTxt');
+  var picked = document.getElementById('picked');
+  var preview = document.getElementById('preview');
+  var pvCur = document.getElementById('pvCur');
+  var pvCurTxt = document.getElementById('pvCurTxt');
+  var pvChars = Array.prototype.slice.call(preview.querySelectorAll('.pv-c'));
+  var sliders = {
+    intensity: document.getElementById('intensity'),
+    opacity: document.getElementById('opacity'),
+    outline: document.getElementById('outline')
+  };
+  var outlineSame = document.getElementById('outlineSame');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+
+  var swBtns = COLORS.map(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'csw';
+    b.style.setProperty('--c', c[0]);
+    b.dataset.color = c[0];
+    b.title = c[1];
+    b.setAttribute('aria-label', c[1]);
+    b.setAttribute('aria-pressed', 'false');
+    grid.appendChild(b);
+    return b;
+  });
+
   function setMode(mode) {
     var r = document.querySelector('input[name=mode][value=' + mode + ']');
     if (r) r.checked = true;
   }
+  function colorName(hex) {
+    for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === hex) return COLORS[i][1];
+    return null;
+  }
+  function checkPreset() {
+    var key = null;
+    Object.keys(PRESETS).forEach(function (k) {
+      var p = PRESETS[k];
+      if (Math.abs(p.i - parseFloat(sliders.intensity.value)) < 0.001 &&
+          Math.abs(p.o - parseFloat(sliders.opacity.value)) < 0.001 &&
+          Math.abs(p.w - parseFloat(sliders.outline.value)) < 0.001) key = k;
+    });
+    presetBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.preset === key ? 'true' : 'false'); });
+  }
   function render() {
     var mode = document.querySelector('input[name=mode]:checked').value;
     var hex = (colorInput.value || '#38cfff').toLowerCase();
-    var isPreset = PRESETS.indexOf(hex) >= 0;
-    presetBtns.forEach(function (b) {
-      var on = b.dataset.mode === 'cycle' ? mode === 'cycle'
-        : mode === 'solid' && (b.dataset.color || '').toLowerCase() === hex;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var name = colorName(hex);
+    var isCustom = mode === 'solid' && !name;
+
+    rainbowBtn.setAttribute('aria-pressed', mode === 'cycle' ? 'true' : 'false');
+    swBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', mode === 'solid' && b.dataset.color === hex ? 'true' : 'false');
     });
-    customSw.setAttribute('aria-pressed', mode === 'solid' && !isPreset ? 'true' : 'false');
+    customSw.setAttribute('aria-pressed', isCustom ? 'true' : 'false');
+    customDot.style.background = hex;
+    customTxt.textContent = isCustom ? 'Màu khác: ' + hex : '＋ Màu khác — chọn mã màu bất kỳ';
+
     if (mode === 'cycle') {
       picked.innerHTML = 'Đang chọn: <b>7 màu tự động</b> · đổi màu theo nhịp';
     } else {
-      picked.innerHTML = 'Đang chọn: <b>1 màu</b> <span class="dot" style="background:' + hex + '"></span><b>' + hex + '</b>';
+      picked.innerHTML = 'Đang chọn: <b>' + (name || 'Màu tùy chọn') + '</b> <span class="dot" style="background:' + hex + '"></span>' + hex;
     }
+
+    var inten = parseFloat(sliders.intensity.value);
+    var alpha = parseFloat(sliders.opacity.value);
+    var width = parseFloat(sliders.outline.value);
+    preview.style.setProperty('--pv-o', Math.max(0.12, Math.min(0.95, 0.15 + alpha * 0.72)).toFixed(2));
+    preview.style.setProperty('--pv-w', (width * 1.15).toFixed(2));
+    preview.style.setProperty('--pv-b', (0.62 + inten * 0.48).toFixed(2));
+    preview.classList.toggle('cycle', mode === 'cycle');
+    pvCur.classList.toggle('rainbow', mode === 'cycle');
+    if (mode === 'cycle') {
+      pvChars.forEach(function (g, idx) { g.style.setProperty('--pv', PV_CYCLE[idx % PV_CYCLE.length]); });
+      pvCur.style.removeProperty('--c');
+      pvCurTxt.textContent = '7 màu';
+    } else {
+      pvChars.forEach(function (g) { g.style.setProperty('--pv', hex); });
+      pvCur.style.setProperty('--c', hex);
+      pvCurTxt.textContent = name || hex;
+    }
+    checkPreset();
   }
+
+  rainbowBtn.addEventListener('click', function () { setMode('cycle'); render(); });
+  swBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setMode('solid'); colorInput.value = b.dataset.color; render(); });
+  });
+  colorInput.addEventListener('input', function () { setMode('solid'); render(); });
+
+  function syncOut(id) {
+    var out = document.getElementById(id + 'Out');
+    if (out) out.textContent = parseFloat(sliders[id].value).toFixed(id === 'outline' ? 1 : 2);
+  }
+  function setSlider(id, val) { sliders[id].value = val; syncOut(id); }
+  Object.keys(sliders).forEach(function (id) {
+    sliders[id].addEventListener('input', function () { syncOut(id); render(); });
+    syncOut(id);
+  });
+  outlineSame.addEventListener('change', render);
   presetBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      var mode = b.dataset.mode;
-      setMode(mode);
-      if (mode === 'solid' && b.dataset.color) colorInput.value = b.dataset.color;
+      var p = PRESETS[b.dataset.preset];
+      if (!p) return;
+      setSlider('intensity', p.i);
+      setSlider('opacity', p.o);
+      setSlider('outline', p.w);
       render();
     });
   });
-  colorInput.addEventListener('input', function () { setMode('solid'); render(); });
-  document.getElementById('resetAdv').addEventListener('click', function () {
-    [['intensity', 0.8], ['opacity', 0.4], ['outline', 1.2]].forEach(function (p) {
-      var el = document.getElementById(p[0]);
-      if (!el) return;
-      el.value = p[1];
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+  document.getElementById('resetAll').addEventListener('click', function () {
+    setMode('cycle');
+    colorInput.value = '#38cfff';
+    var p = PRESETS.diumat;
+    setSlider('intensity', p.i);
+    setSlider('opacity', p.o);
+    setSlider('outline', p.w);
+    outlineSame.checked = false;
+    render();
   });
   render();
 })();

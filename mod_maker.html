@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2314100c'%3ESF%3C/text%3E%3C/svg%3E">
 <title>Mod Maker — vá XRay 7 màu FFVN 1.131.3</title>
-<meta name="description" content="Chọn màu, bấm vá và tải ZIP. Chạy hoàn toàn trong trình duyệt, không upload file.">
+<meta name="description" content="Chọn màu, tinh chỉnh hiệu ứng, xem trước rồi vá và tải ZIP. Chạy hoàn toàn trong trình duyệt, không upload file.">
 <style>
 :root{--bg:#07070e;--panel:#0f0f1c;--panel2:#161626;--line:#1c1c2e;--line2:#26263c;--muted:#7a7aa8;--dim:#b0b0d0;--text:#eaeaf8;--gold:#f5c451;--gold2:#ff9a2e;--cyan:#38cfff;--violet:#a855f7;--red:#ff4d4d;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -29,34 +29,46 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 .pick b{display:block;font-size:14.5px;line-height:1.3}
 .pick small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
 .pick.done{border-style:solid;border-color:rgba(77,255,122,.4);background:rgba(77,255,122,.05)}
-.swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 0}
-.sw{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--c,#333);padding:0;cursor:pointer;flex:none;transition:transform .12s,box-shadow .12s,border-color .12s;display:grid;place-items:center}
-.sw:active{transform:scale(.93)}
-.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 0 18px var(--c,transparent);transform:scale(1.06)}
-.sw.rainbow{width:100%;height:44px;border-radius:13px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;font-weight:800;justify-content:flex-start}
+.preview{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#080b14;margin-bottom:12px}
+.preview svg{display:block;width:100%;height:auto}
+.pv-out{fill:var(--pv,#38cfff);fill-opacity:var(--pv-o,.4);stroke:var(--pv,#38cfff);stroke-width:var(--pv-w,2);stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--pv,#38cfff)) brightness(var(--pv-b,1));transition:fill .15s,stroke .15s,stroke-width .15s}
+.preview.cycle .pv-c{animation:pvHue 6s linear infinite;animation-delay:var(--pv-delay,0s)}
+@keyframes pvHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.pv-label{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);background:rgba(7,7,14,.68);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.pv-cur{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:800;color:var(--text);background:rgba(7,7,14,.68);border:1px solid var(--line);border-radius:99px;padding:4px 10px;display:flex;align-items:center;gap:6px}
+.pv-cur i{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--c,#38cfff);border:1px solid rgba(255,255,255,.25)}
+.pv-cur.rainbow i{background:conic-gradient(#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff,#ff4d4d)}
+.sw.rainbow{width:100%;height:44px;border-radius:13px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;font-weight:800;cursor:pointer;justify-content:flex-start;transition:border-color .15s,background .15s}
 .sw.rainbow .rb{width:24px;height:24px;border-radius:50%;background:conic-gradient(#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff,#ff4d4d);flex:none;box-shadow:0 0 10px rgba(196,107,255,.35)}
 .sw.rainbow .tick{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold);opacity:0}
-.sw.rainbow[aria-pressed="true"]{border-color:rgba(245,196,81,.6);background:rgba(245,196,81,.08);box-shadow:none;transform:none}
+.sw.rainbow[aria-pressed="true"]{border-color:rgba(245,196,81,.6);background:rgba(245,196,81,.08)}
 .sw.rainbow[aria-pressed="true"] .tick{opacity:1}
-.sw.custom{border-style:dashed;border-color:var(--line2);background:transparent;overflow:hidden}
-.sw.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
-.sw.custom span{font-size:20px;font-weight:800;color:var(--dim);pointer-events:none}
-.sw.custom[aria-pressed="true"]{border-style:solid;border-color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px;justify-items:center}
+.csw{position:relative;width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--c);padding:0;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.csw:active{transform:scale(.92)}
+.csw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 0 14px var(--c);transform:scale(1.06)}
+.custom-pill{position:relative;display:flex;align-items:center;gap:9px;margin-top:10px;min-height:44px;padding:8px 12px;border-radius:13px;border:1.5px dashed var(--line2);background:rgba(255,255,255,.02);cursor:pointer;font-size:13px;font-weight:700;color:var(--dim);transition:border-color .15s,background .15s}
+.custom-pill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.custom-pill .cd{width:22px;height:22px;border-radius:50%;background:#38cfff;border:2px solid rgba(255,255,255,.25);flex:none}
+.custom-pill[aria-pressed="true"]{border-style:solid;border-color:var(--gold);background:rgba(245,196,81,.07);color:var(--text)}
+.custom-pill .tick{margin-left:auto;color:var(--gold);opacity:0;font-weight:800}
+.custom-pill[aria-pressed="true"] .tick{opacity:1}
 .picked{margin:11px 0 0;font-size:13px;color:var(--muted)}
 .picked b{color:var(--text)}
 .picked .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid rgba(255,255,255,.25)}
-.advanced{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
-.advanced summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:13px;font-weight:700;color:var(--dim);display:flex;align-items:center;justify-content:space-between;user-select:none}
-.advanced summary::-webkit-details-marker{display:none}
-.advanced summary:after{content:"▾";font-size:13px;color:var(--muted);transition:transform .15s}
-.advanced[open] summary:after{transform:rotate(180deg)}
-.adv-body{padding:2px 16px 16px;display:grid;gap:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.pchip{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--dim);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.pchip:active{transform:scale(.96)}
+.pchip[aria-pressed="true"]{border-color:rgba(245,196,81,.6);background:rgba(245,196,81,.1);color:var(--gold)}
+.sliders{display:grid;gap:13px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:12.5px;font-weight:700;color:#cfd9ea;display:flex;justify-content:space-between;align-items:center}
 .field label output{font-family:var(--mono);font-size:12px;color:var(--gold)}
 .field input[type=range]{width:100%;accent-color:var(--gold);height:26px}
 .field small{font-size:11px;color:var(--muted)}
-.reset{justify-self:start;border:1px solid var(--line2);background:transparent;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--dim);cursor:pointer}
+.toggle{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:12.5px;color:var(--dim);cursor:pointer;font-weight:600}
+.toggle input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.reset{justify-self:start;margin-top:13px;border:1px solid var(--line2);background:transparent;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--dim);cursor:pointer}
 .reset:active{transform:scale(.97)}
 .run{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#140d02;font-weight:900;font-size:16px;letter-spacing:-.1px;cursor:pointer;box-shadow:0 8px 24px rgba(245,196,81,.18);transition:transform .12s,opacity .15s}
 .run:active{transform:scale(.985)}
@@ -98,45 +110,74 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.05);bor
   </section>
 
   <section class="card">
-    <h2 class="step"><i>2</i> Chọn màu</h2>
-    <div class="swatches" id="swatches" role="group" aria-label="Chọn màu">
-      <button type="button" class="sw rainbow" data-mode="cycle" aria-pressed="true" title="7 màu tự động" aria-label="7 màu tự động"><span class="rb"></span><span>7 màu tự động</span><span class="tick">✓ Đang chọn</span></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#38cfff" style="--c:#38cfff" aria-pressed="false" title="Xanh dương" aria-label="Xanh dương"></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#ff4d4d" style="--c:#ff4d4d" aria-pressed="false" title="Đỏ" aria-label="Đỏ"></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#f5c451" style="--c:#f5c451" aria-pressed="false" title="Vàng" aria-label="Vàng"></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#4dff7a" style="--c:#4dff7a" aria-pressed="false" title="Lục" aria-label="Lục"></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#a855f7" style="--c:#a855f7" aria-pressed="false" title="Tím" aria-label="Tím"></button>
-      <button type="button" class="sw" data-mode="solid" data-color="#ff6bd6" style="--c:#ff6bd6" aria-pressed="false" title="Hồng" aria-label="Hồng"></button>
-      <label class="sw custom" id="customSw" title="Màu khác" aria-label="Màu khác">
-        <input type="color" id="color" value="#38cfff">
-        <span>+</span>
-      </label>
+    <h2 class="step"><i>2</i> Chọn màu &amp; xem trước</h2>
+    <div class="preview" id="preview" aria-hidden="true">
+      <svg viewBox="0 0 340 140" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="pvGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern>
+        </defs>
+        <rect width="340" height="140" fill="#080b14"/>
+        <rect width="340" height="140" fill="url(#pvGrid)"/>
+        <path d="M0 122 H340" stroke="rgba(255,255,255,.09)"/>
+        <g class="pv-c" transform="translate(64 26)" style="--pv:#ff4d4d;--pv-delay:0s">
+          <circle cx="20" cy="12" r="10" class="pv-out"/>
+          <path d="M10 28 Q20 22 30 28 L35 60 L27 60 L25 90 L15 90 L13 60 L5 60 Z" class="pv-out"/>
+        </g>
+        <g class="pv-c" transform="translate(150 20)" style="--pv:#38cfff;--pv-delay:-2s">
+          <circle cx="20" cy="12" r="10" class="pv-out"/>
+          <path d="M10 28 Q20 22 30 28 L36 62 L28 62 L25 96 L15 96 L12 62 L4 62 Z" class="pv-out"/>
+        </g>
+        <g class="pv-c" transform="translate(236 26)" style="--pv:#a855f7;--pv-delay:-4s">
+          <circle cx="20" cy="12" r="10" class="pv-out"/>
+          <path d="M10 28 Q20 22 30 28 L35 60 L27 60 L25 90 L15 90 L13 60 L5 60 Z" class="pv-out"/>
+        </g>
+      </svg>
+      <span class="pv-label">Xem trước</span>
+      <span class="pv-cur rainbow" id="pvCur"><i></i><span id="pvCurTxt">7 màu</span></span>
     </div>
+
+    <button class="sw rainbow" type="button" id="rainbowBtn" aria-pressed="true" title="7 màu tự động" aria-label="7 màu tự động">
+      <span class="rb"></span><span>7 màu tự động</span><span class="tick">✓ Đang chọn</span>
+    </button>
+    <div class="cgrid" id="colorGrid" role="group" aria-label="Màu sẵn"></div>
+    <label class="custom-pill" id="customSw" aria-pressed="false" title="Chọn màu bất kỳ">
+      <input type="color" id="color" value="#38cfff" aria-label="Màu khác">
+      <span class="cd" id="customDot"></span>
+      <span id="customTxt">＋ Màu khác — chọn mã màu bất kỳ</span>
+      <span class="tick">✓</span>
+    </label>
     <p class="picked" id="picked">Đang chọn: <b>7 màu tự động</b></p>
     <input type="radio" name="mode" value="cycle" checked hidden>
     <input type="radio" name="mode" value="solid" hidden>
+  </section>
 
-    <details class="advanced">
-      <summary>Tinh chỉnh thêm (không bắt buộc)</summary>
-      <div class="adv-body">
-        <div class="field">
-          <label for="intensity">Độ đậm màu <output id="intensityOut">0.80</output></label>
-          <input type="range" id="intensity" min="0.2" max="1.6" step="0.05" value="0.8">
-          <small>Thấp = nhạt · cao = rực hơn</small>
-        </div>
-        <div class="field">
-          <label for="opacity">Độ mờ (alpha) <output id="opacityOut">0.40</output></label>
-          <input type="range" id="opacity" min="0.15" max="1" step="0.05" value="0.4">
-          <small>Thấp = mờ · cao = đặc</small>
-        </div>
-        <div class="field">
-          <label for="outline">Độ dày viền <output id="outlineOut">1.2</output></label>
-          <input type="range" id="outline" min="0" max="6" step="0.1" value="1.2">
-          <small>0 = không viền</small>
-        </div>
-        <button type="button" class="reset" id="resetAdv">↺ Về mặc định</button>
+  <section class="card">
+    <h2 class="step"><i>3</i> Tinh chỉnh hiệu ứng</h2>
+    <div class="chips" id="presetChips" role="group" aria-label="Kiểu nhanh">
+      <button type="button" class="pchip" data-preset="diumat" aria-pressed="true">Dịu mắt</button>
+      <button type="button" class="pchip" data-preset="vua" aria-pressed="false">Vừa</button>
+      <button type="button" class="pchip" data-preset="ruc" aria-pressed="false">Rực rỡ</button>
+      <button type="button" class="pchip" data-preset="toigian" aria-pressed="false">Tối giản</button>
+    </div>
+    <div class="sliders">
+      <div class="field">
+        <label for="intensity">Độ đậm màu <output id="intensityOut">0.80</output></label>
+        <input type="range" id="intensity" min="0.2" max="1.6" step="0.05" value="0.8">
+        <small>Thấp = nhạt · cao = rực hơn</small>
       </div>
-    </details>
+      <div class="field">
+        <label for="opacity">Độ mờ (alpha) <output id="opacityOut">0.40</output></label>
+        <input type="range" id="opacity" min="0.15" max="1" step="0.05" value="0.4">
+        <small>Thấp = mờ · cao = đặc</small>
+      </div>
+      <div class="field">
+        <label for="outline">Độ dày viền <output id="outlineOut">1.2</output></label>
+        <input type="range" id="outline" min="0" max="6" step="0.1" value="1.2">
+        <small>0 = không viền</small>
+      </div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="outlineSame"> <span>Viền trùng màu thân (khi chọn 1 màu)</span></label>
+    <button type="button" class="reset" id="resetAll">↺ Về mặc định</button>
   </section>
 
   <button class="run" id="run" disabled>⚡ Vá &amp; tải ZIP</button>
