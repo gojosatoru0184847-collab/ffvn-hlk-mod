@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HLK Mod Maker — vá XRay 7 màu cho FFVN 1.131.3</title>
+<meta name="description" content="Công cụ web offline vá XRay 7 màu cho bundle Free Fire VN 1.131.3: chọn màu, độ đậm, độ mờ, độ dày viền, tải ZIP.">
+<style>
+:root{--bg:#070a10;--panel:#101725;--panel2:#162033;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);--txt:#e9eff9;--muted:#8d9bb2;--muted2:#68758c;--acc:#a855f7;--acc2:#38cfff;--rain:linear-gradient(90deg,#ff4d4d,#ff9a2e,#ffe14d,#4dff7a,#38cfff,#6b7bff,#c46bff);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;color:var(--txt);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.16),transparent 60%),radial-gradient(800px 480px at -5% 0%,rgba(56,207,255,.10),transparent 60%),var(--bg)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;background:var(--rain);color:#0a0714;flex:none}
+.top h1{font-size:20px;margin:0;letter-spacing:-.3px}
+.top .sub{font-size:12px;color:var(--muted)}
+.top .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);font-weight:650;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn:hover{background:#1e2a44}.btn-primary{border-color:transparent;background:linear-gradient(120deg,#8b5cf6,#d946ef 60%,#38cfff);color:#0a0714}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:0 0 12px}
+.warn{display:flex;gap:11px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,77,77,.34);background:linear-gradient(120deg,rgba(255,77,77,.13),rgba(255,154,46,.06));font-size:13px;color:#e6c9c9;margin-top:14px}
+.warn b{color:#ffd2d2}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:12.5px;font-weight:700;color:#cfd9ea}
+.field small{font-size:11px;color:var(--muted2)}
+input[type=file]{width:100%;padding:10px;border-radius:10px;border:1px dashed var(--line2);background:#0a111d;font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=color]{width:46px;height:34px;border:1px solid var(--line2);border-radius:8px;background:#0a111d;padding:2px}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl output{font-family:var(--mono);font-size:12px;color:#a9d8ff;min-width:48px;text-align:right}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:12.5px;font-weight:650;cursor:pointer}
+.chip input{accent-color:var(--acc)}
+.pbar{height:10px;border-radius:99px;background:#0a111d;border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;width:0;background:var(--rain);transition:width .2s}
+.status{font-size:12.5px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
+.report{margin-top:10px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0a111d;font-family:var(--mono);font-size:11.5px;line-height:1.6;padding:10px;white-space:pre-wrap}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.tbl th,.tbl td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--muted2);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px}
+.hint{font-size:12px;color:var(--muted2);margin-top:8px}
+@media (max-width:640px){.top h1{font-size:17px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo">HLK</span>
+    <div>
+      <h1>HLK Mod Maker</h1>
+      <div class="sub">Vá XRay 7 màu cho bundle FFVN 1.131.3 · chạy 100% trong trình duyệt, không cần mạng</div>
+    </div>
+    <nav class="links">
+      <a class="btn" href="index.html">Shader Maker</a>
+      <a class="btn" href="dinh_vi.html">Định vị 7 màu</a>
+    </nav>
+  </header>
+
+  <div class="warn">
+    <div>
+      <b>Cảnh báo:</b> công cụ sửa tài nguyên hiển thị (X-Ray/chams). Dùng trong game có thể vi phạm Điều khoản và <b>bị ban tài khoản</b> — tự chịu rủi ro. Không có anti-ban. Hãy sao lưu thư mục <code>contentcache/Optional/android</code> trước khi cài.
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>1 · Chọn dữ liệu</h2>
+    <div class="field">
+      <label for="folder">Chọn thư mục chứa bundle (ví dụ: contentcache/Optional/android)</label>
+      <input type="file" id="folder" webkitdirectory multiple>
+      <small>Trình duyệt chỉ đọc file trên máy bạn — không upload lên đâu cả.</small>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Tùy chọn màu &amp; hiệu ứng</h2>
+    <div class="row">
+      <div class="field">
+        <label>Kiểu màu</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="mode" value="cycle" checked> 7 màu tự động</label>
+          <label class="chip"><input type="radio" name="mode" value="solid"> 1 màu tùy chọn</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="color">Màu (khi chọn 1 màu)</label>
+        <div class="ctl"><input type="color" id="color" value="#38cfff"><small>Thân nhân vật/vũ khí</small></div>
+      </div>
+      <div class="field">
+        <label for="intensity">Độ đậm màu</label>
+        <div class="ctl"><input type="range" id="intensity" min="0.2" max="1.6" step="0.05" value="1"><output id="intensityOut">1.00</output></div>
+        <small>Thấp = nhạt, cao = đậm/rực hơn</small>
+      </div>
+      <div class="field">
+        <label for="opacity">Độ mờ (alpha)</label>
+        <div class="ctl"><input type="range" id="opacity" min="0.15" max="1" step="0.05" value="1"><output id="opacityOut">1.00</output></div>
+        <small>Thấp = mờ, cao = đậm/đặc</small>
+      </div>
+      <div class="field">
+        <label for="outline">Độ dày viền</label>
+        <div class="ctl"><input type="range" id="outline" min="0" max="6" step="0.5" value="2.5"><output id="outlineOut">2.5</output></div>
+        <small>0 = không viền</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Vá &amp; tải ZIP</h2>
+    <button class="btn btn-primary" id="run" disabled>⚙ Vá &amp; tải ZIP</button>
+    <div class="pbar"><i id="bar"></i></div>
+    <div class="status" id="status">Chưa chọn file.</div>
+    <div id="result"></div>
+    <p class="hint">Kết quả ZIP chỉ gồm các bundle đã vá, giữ nguyên đường dẫn tương đối + một file báo cáo. Bundle không hỗ trợ (Unity 2022.3.47f1…) được giữ nguyên và ghi vào báo cáo. Không sửa <code>fileinfo</code>.</p>
+  </section>
+</div>
+<script src="mod_maker_core.js"></script>
+<script src="mod_maker.js"></script>
+</body>
+</html>
